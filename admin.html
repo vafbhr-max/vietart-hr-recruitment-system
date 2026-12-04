@@ -464,7 +464,7 @@ select{border:1px solid #CFDAE1;border-radius:10px;padding:10px 13px;background:
 const SB = 'https://sqagyvmwuotnjjznuura.supabase.co';
 const KEY = 'sb_publishable_DwL54BZQRZdcK2vh_ZMQWA_iz6KzNf0';
 const BUCKET = 'site-assets';
-const API_URL = 'https://script.google.com/macros/s/AKfycbyUJTJCvbNBxMSoHhHAMPrtui7E_ddMqiKSGJXzirppumn6_yIEzC4DwAaZjSPnu4uhCQ/exec';
+const API_URL = '<LINK_WEB_APP_MỚI>/exec';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DS = { title:'Ứng tuyển thành công!', lead:'Cảm ơn bạn đã quan tâm và lựa chọn VietArt F&B là nơi phát triển sự nghiệp!', flowTitle:'Quy trình tiếp theo',
@@ -521,7 +521,7 @@ async function boot(){
   }
 }
 /* ===== Đăng nhập, quên mật khẩu, đặt mật khẩu mới ===== */
-const ADMIN_URL = 'https://vietartungtuyenoffice.netlify.app/admin.html';
+const ADMIN_URL = location.origin + location.pathname;
 let PROF = {};
 const VI = [[/invalid login credentials/i,'Sai tên đăng nhập hoặc mật khẩu.'],[/different from the old|same as the old/i,'Mật khẩu mới phải khác mật khẩu cũ.'],
   [/at least \d+/i,'Mật khẩu quá ngắn.'],[/rate limit|too many|after \d+ seconds/i,'Thao tác quá nhiều lần, hãy thử lại sau ít phút.'],
