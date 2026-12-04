@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="favicon.png">
+<title>Quản trị tuyển dụng – VietArt F&B</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A6B7C;--teal-d:#14535F;--teal-l:#E8F2F4;--yellow:#FFC400;--ink:#1B2733;--mute:#6B7885;--line:#E3E9EE;--bg:#F4F7F9;--err:#D32F2F;--ok:#2E7D32;--warn:#B26A00;--sh:0 1px 2px rgba(16,40,50,.06),0 6px 20px rgba(16,40,50,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:14.5px/1.5 Inter,system-ui,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mute{color:var(--mute);font-size:13px}
+.err{color:var(--err);font-size:13px;min-height:20px;margin:8px 0 0}
+
+/* Nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;background:var(--teal);color:#fff;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover{background:var(--teal-d)}
+.btn.line{background:#fff;color:var(--teal-d);border-color:#C9D6DD}
+.btn.line:hover{border-color:var(--teal);background:var(--teal-l)}
+.btn.gold{background:var(--yellow);color:var(--ink);box-shadow:0 2px 10px rgba(255,196,0,.45)}
+.btn.gold:hover{background:#F2B900}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn svg{width:16px;height:16px}
+
+/* Ô nhập */
+.fld{margin-bottom:16px}
+.lb{display:block;margin-bottom:6px;font-weight:600;font-size:13px;color:var(--ink)}
+.lb small{color:var(--mute);font-weight:400}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;border:1px solid #CFDAE1;border-radius:10px;padding:10px 13px;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-l)}
+input:disabled,textarea:disabled{background:var(--bg);color:var(--mute)}
+::placeholder{color:#9AA7B2}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+
+/* Công tắc */
+.sw{display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAFCFD}
+.sw input{position:absolute;opacity:0}
+.sw i{flex:none;width:42px;height:24px;border-radius:99px;background:#C5D0D8;position:relative;transition:background .2s}
+.sw i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked+i{background:var(--teal)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:3px solid var(--yellow);outline-offset:2px}
+.sw b{display:block;font-size:14px}
+.sw span{display:block;color:var(--mute);font-size:12.5px}
+
+/* Đăng nhập */
+#login{min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;background:#fff}
+.lg-side{position:relative;min-height:100vh;color:#fff;overflow:hidden;background:url('login-bg.jpg') center/cover no-repeat,linear-gradient(135deg,#0E3B45,#1A6B7C 60%,#2A9AAE)}
+.lg-side::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,35,42,.1) 0,rgba(8,35,42,.1) 45%,rgba(8,35,42,.88) 100%)}
+.lg-over{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:44px 52px}
+.lg-over h2{margin:0 0 10px;font-size:30px;line-height:1.25}
+.lg-over p{margin:0;max-width:440px;color:rgba(255,255,255,.9);font-size:15px}
+.lg-over ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.lg-over li{display:flex;gap:10px;align-items:center;font-size:14px}
+.lg-over li::before{content:'✓';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:700;font-size:12px}
+.lg-over small{color:rgba(255,255,255,.7)}
+.lg-main{display:grid;place-items:center;padding:32px;background:#fff}
+.lg-box{width:100%;max-width:440px;text-align:center;animation:pop .5s both}
+.lg-logo{display:block;height:54px;width:auto;margin:0 auto 26px}
+.lg-wm{font-weight:800;font-size:30px;color:var(--teal-d);margin-bottom:26px}
+.lg-box h1{margin:0 0 6px;font-size:22px;line-height:1.35;color:var(--teal-d)}
+.lg-box .mute{margin:0 0 24px}
+#login .inp{position:relative;margin-bottom:14px;text-align:left}
+#login .inp>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:#8693A0;pointer-events:none}
+#login .inp input{min-height:52px;padding:12px 46px;background:#F4F7F9;border-color:var(--line);border-radius:12px}
+#login .inp input:focus{background:#fff}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#8693A0;width:36px;height:36px;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.eye:hover{color:var(--teal);background:var(--teal-l)}
+.eye svg{width:19px;height:19px}
+.lgb{width:100%;min-height:50px;margin-top:6px;border-radius:12px;font-size:15px;border-bottom:3px solid var(--yellow);box-shadow:0 8px 20px rgba(20,83,95,.28)}
+.lnk{margin-top:18px;border:0;background:none;color:var(--teal-d);font-weight:600;cursor:pointer;padding:6px 10px;border-radius:8px}
+.lnk:hover{background:var(--teal-l)}
+.lg-foot{margin-top:34px;color:#A3AEB8;font-size:12px}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:900px){#login{grid-template-columns:1fr}.lg-side{display:none}}
+
+/* Thanh trên */
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-height:64px;padding:10px 24px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{display:block;line-height:1.2;color:var(--teal-d);font-size:15px}
+.brand small{display:block;color:var(--mute);font-size:12px}
+.brand.w{color:#fff}
+.logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:var(--yellow);font-weight:800;font-size:17px}
+.brand.w .logo{background:rgba(255,255,255,.16)}
+.who{padding:5px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font-size:12.5px}
+.sp{flex:1}
+#st{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;background:#EAF6EC;color:var(--ok);font-size:13px;font-weight:600}
+#st::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#st.dirty{background:#FFF4DC;color:var(--warn)}
+
+/* Bố cục */
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr) 400px;gap:24px;max-width:1480px;margin:0 auto;padding:24px;align-items:start}
+.nav,.prev{position:sticky;top:88px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+.nav a:hover{background:#fff;color:var(--teal-d);box-shadow:var(--sh)}
+.nav a svg{width:18px;height:18px}
+.tip{margin-top:18px;padding:14px;border-radius:12px;background:var(--teal-l);color:var(--teal-d);font-size:12.5px}
+.tip b{display:block;margin-bottom:6px}
+.tip ol{margin:0;padding-left:18px}
+@media(max-width:1280px){.shell{grid-template-columns:minmax(0,1fr) 380px}.nav{display:none}}
+@media(max-width:960px){.shell{grid-template-columns:1fr;padding:16px}.prev{position:static}.row2,.row3{grid-template-columns:1fr}.top{padding:10px 16px}}
+
+/* Thẻ */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);margin-bottom:20px;scroll-margin-top:88px}
+.ch{display:flex;gap:12px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.ci{flex:none;width:38px;height:38px;border-radius:11px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}
+.ci svg{width:19px;height:19px}
+.ch h2{margin:0;font-size:15.5px;font-weight:700;color:var(--ink)}
+.ch p{margin:1px 0 0;color:var(--mute);font-size:13px}
+.cb{padding:20px 22px}
+.sub{margin:0 0 6px;color:var(--mute);font-size:13px}
+
+/* Tải ảnh */
+.ups{display:grid;gap:14px}
+.up{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:13px;background:#FAFCFD}
+.thumb{width:100%;aspect-ratio:var(--r);border-radius:10px;border:1px dashed #BCCBD4;background:var(--teal-l) center/cover no-repeat;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:11.5px;padding:4px;overflow:hidden}
+.up h3{margin:0;font-size:14px}
+.up p{margin:2px 0 10px;color:var(--mute);font-size:12.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.up{grid-template-columns:1fr}}
+
+/* Vị trí tuyển dụng */
+.prow{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#FAFCFD}
+.prow input[type=text]{flex:1;min-width:0}
+.drag{flex:none;width:22px;height:36px;display:grid;place-items:center;color:#9AA7B2;cursor:grab;user-select:none;font-size:18px;letter-spacing:-3px;border-radius:6px}
+.drag:hover{color:var(--teal);background:var(--teal-l)}
+.drag:active{cursor:grabbing}
+.prow.dragging{opacity:.35}
+.prow.over{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.cl{position:relative;flex:none;margin:0;cursor:pointer}
+.cl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cl span{display:inline-flex;align-items:center;justify-content:center;min-width:66px;height:36px;padding:0 14px;border:1px solid #C9D6DD;border-radius:8px;background:#fff;color:var(--mute);font-weight:600;font-size:13px;transition:all .15s}
+.cl:hover span{border-color:var(--err);color:var(--err)}
+.cl input:checked+span{background:var(--err);border-color:var(--err);color:#fff}
+.cl input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.prow.closed input[type=text]{background:var(--bg);color:var(--mute);text-decoration:line-through}
+
+/* Xem trước */
+.prev .card{margin:0}
+.seg{display:flex;padding:3px;background:#EDF1F4;border-radius:11px;gap:2px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:7px 10px;border-radius:9px;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer}
+.seg button.on{background:#fff;color:var(--teal-d);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pvbg{padding:16px;border-radius:12px;background:linear-gradient(135deg,#0F4C58,#1A6B7C,#2A9AAE) center/cover}
+.pvc{background:#fff;border-radius:10px;overflow:hidden;text-align:center}
+.pvc img{display:block;width:100%;height:auto;min-height:40px;background:var(--teal-l)}
+.pvc .pb{padding:14px}
+.pvc h3{margin:0;font-size:18px;color:var(--teal-d)}
+.pvc h4{margin:2px 0 0;font-size:13px}
+.pvc p{margin:8px 0 0;color:var(--mute);font-size:12.5px}
+.pvc ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:10px 0 0;padding:0}
+.pvc li{background:var(--teal-l);color:var(--teal-d);font-size:11.5px;padding:3px 9px;border-radius:99px}
+#pvb{display:inline-block;margin-top:12px;padding:8px 22px;border-radius:8px;border-bottom:3px solid var(--yellow);background:var(--teal-d);color:#fff;font-size:13px;font-weight:600}
+.pvform{padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.pvform .pvc{text-align:left;border:1px solid var(--line)}
+.sk{height:30px;margin:10px 0 0;border:1px solid var(--line);border-radius:7px;background:#fff}
+.sk.s{height:12px;width:40%;border:0;background:#DCE5EA;margin-top:14px}
+.sk.btn2{border:0;background:var(--teal);margin-top:14px}
+
+select{border:1px solid #CFDAE1;border-radius:10px;padding:10px 13px;background:#fff;color:var(--ink);width:100%}
+.prow.st{align-items:flex-start}
+.prow.st .drag{margin-top:2px}
+.prow.st .bx{flex:1;min-width:0;display:grid;gap:8px}
+.prow.st .t2{display:grid;grid-template-columns:130px 1fr;gap:8px}
+.prow.st textarea{min-height:64px}
+.pvs{text-align:left;margin-top:10px}
+.pvst{display:flex;gap:10px;margin-bottom:8px;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;font-size:12px}
+.pvst i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px}
+.pvst b{display:block}.pvst span{color:var(--mute)}
+.pvst.c0{--c:#1A6B7C}.pvst.c1{--c:#F5A800}.pvst.c2{--c:#2E9E6B}
+
+/* Tài khoản */
+.av{width:36px;height:36px;border-radius:50%;background:var(--teal-l) center/cover no-repeat;color:var(--teal-d);display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+.av.big{width:76px;height:76px;font-size:28px}
+.um{position:relative}
+.um-b{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;color:var(--ink)}
+.um-b:hover{border-color:var(--teal)}
+.um-t{text-align:left;line-height:1.2}.um-t b{display:block;font-size:13px}.um-t small{color:var(--mute);font-size:11.5px}
+.um-b>svg{width:16px;height:16px;color:var(--mute)}
+.um-m{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px rgba(16,40,50,.18);padding:6px;z-index:30;animation:pop .18s both}
+.um-m button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font-weight:600;cursor:pointer;color:var(--ink)}
+.um-m button:hover{background:var(--teal-l);color:var(--teal-d)}
+.mv{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px;background:rgba(14,40,48,.5)}
+.md{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .25s both}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.mh h2{margin:0;font-size:17px;color:var(--teal-d)}
+.x{border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--mute)}
+.x:hover{background:var(--teal-l)}
+.mb{padding:20px 22px 24px}
+.ac-av{display:flex;gap:16px;align-items:center;margin-bottom:20px}.ac-av b{display:block;font-size:16px}
+.sec{padding:16px 0;border-top:1px solid var(--line)}.sec h3{margin:0 0 10px;font-size:14px}
+.sec input{margin-bottom:8px}.sec p{margin:8px 0 0}
+.inl{display:flex;gap:8px;align-items:center}.inl input{margin:0;flex:1}
+
+/* Thông báo */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:90vw;padding:12px 20px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;border-left:4px solid var(--yellow);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+#toast.bad{background:var(--err);border-left-color:#fff}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="lg-side"><div class="lg-over">
+    <div class="brand w"><span class="logo">V</span><div><b style="color:#fff">VietArt F&amp;B</b><small style="color:rgba(255,255,255,.75)">Bộ phận Tuyển dụng</small></div></div>
+    <div>
+      <h2>Trung tâm quản trị tuyển dụng</h2>
+      <p>Chỉnh sửa nội dung trang ứng tuyển, quản lý vị trí tuyển dụng và cập nhật lên trang chỉ với vài thao tác.</p>
+      <ul><li>Xem trước trực tiếp khi chỉnh sửa</li><li>Lưu nháp an toàn trước khi đăng</li><li>Quản lý vị trí, kênh và thông tin liên hệ</li></ul>
+    </div>
+    <small>© VietArt F&amp;B · Khu vực dành cho quản trị viên</small>
+  </div></div>
+
+  <div class="lg-main"><div class="lg-box">
+    <img class="lg-logo" src="logo.png" alt="VietArt F&amp;B" onerror="this.outerHTML='<div class=lg-wm>VietArt F&amp;B</div>'">
+
+    <form id="lf">
+      <h1>Chào mừng bạn đến với hệ thống quản trị tuyển dụng VietArt F&amp;B</h1>
+      <p class="mute">Vui lòng đăng nhập để truy cập hệ thống.</p>
+      <div class="inp"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+        <input type="text" id="em" autocomplete="username" placeholder="Tên đăng nhập hoặc email" required></div>
+      <div class="inp"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input type="password" id="pw" autocomplete="current-password" placeholder="Mật khẩu" required>
+        <button type="button" class="eye" data-t="pw" aria-label="Hiện hoặc ẩn mật khẩu"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <p class="err" id="lerr" role="alert"></p>
+      <button class="btn lgb" id="lbtn">Đăng nhập</button>
+      <button type="button" class="lnk" id="toFgt">Quên mật khẩu?</button>
+    </form>
+
+    <form id="ff" hidden>
+      <h1>Quên mật khẩu?</h1>
+      <p class="mute">Nhập tên đăng nhập hoặc email. Hệ thống sẽ gửi link đặt lại mật khẩu về email của tài khoản.</p>
+      <div class="inp"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+        <input type="text" id="fe" autocomplete="username" placeholder="Tên đăng nhập hoặc email" required></div>
+      <p class="err" id="ferr" role="alert"></p>
+      <button class="btn lgb" id="fbtn">Gửi link đặt lại mật khẩu</button>
+      <button type="button" class="lnk" data-back>← Quay lại đăng nhập</button>
+    </form>
+
+    <form id="rf" hidden>
+      <h1>Đặt mật khẩu mới</h1>
+      <p class="mute">Mật khẩu từ 8 ký tự, gồm cả chữ và số.</p>
+      <div class="inp"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input type="password" id="rp1" autocomplete="new-password" placeholder="Mật khẩu mới" required>
+        <button type="button" class="eye" data-t="rp1" aria-label="Hiện hoặc ẩn mật khẩu"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="inp"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input type="password" id="rp2" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới" required></div>
+      <p class="err" id="rerr" role="alert"></p>
+      <button class="btn lgb" id="rbtn">Lưu mật khẩu mới</button>
+    </form>
+
+    <div class="lg-foot">© VietArt F&amp;B · Bộ phận Tuyển dụng</div>
+  </div></div>
+</section>
+
+<div id="panel" hidden>
+  <header class="top">
+    <div class="brand"><span class="logo">V</span><div><b>Quản trị tuyển dụng</b><small>VietArt F&amp;B</small></div></div>
+    <span class="sp"></span>
+    <span id="st">Đã lưu</span>
+    <button class="btn line" id="save">Lưu nháp</button>
+    <button class="btn gold" id="pub">Đăng lên trang</button>
+    <div class="um" id="um">
+      <button type="button" class="um-b" id="umb" aria-haspopup="menu" aria-expanded="false">
+        <span class="av" id="avTop"></span>
+        <span class="um-t"><b id="umName"></b><small id="umRole"></small></span>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="um-m" id="umm" hidden>
+        <button type="button" id="openAcc">Tài khoản của tôi</button>
+        <button type="button" id="out">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="nav">
+      <a href="#s-img"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg>Hình ảnh</a>
+      <a href="#s-welcome"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Màn hình chào</a>
+      <a href="#s-job"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Tuyển dụng</a>
+      <a href="#s-done"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Hoàn tất ứng tuyển</a>
+      <a href="#s-sheet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Dữ liệu Sheet</a>
+      <a href="#s-contact"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Liên hệ</a>
+      <div class="tip"><b>Quy trình cập nhật</b><ol><li>Chỉnh sửa nội dung</li><li>Bấm <b style="display:inline">Lưu nháp</b></li><li>Bấm <b style="display:inline">Đăng lên trang</b></li></ol></div>
+    </nav>
+
+    <main id="forms">
+      <div class="card" id="s-img">
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></span>
+          <div><h2>Hình ảnh</h2><p>Ảnh tự động thu nhỏ và nén khi tải lên (tối đa 1 MB).</p></div></div>
+        <div class="cb"><div class="ups">
+          <div class="up">
+            <div class="thumb" id="th_banner" style="--r:1600/540"></div>
+            <div><h3>Banner màn hình chào</h3><p>Hiển thị trong thẻ chào đầu trang · gợi ý 1600×540.</p>
+              <div class="acts"><label class="btn line sm" for="up_banner"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Chọn ảnh</label></div>
+              <input type="file" id="up_banner" accept="image/*" hidden></div>
+          </div>
+          <div class="up">
+            <div class="thumb" id="th_formBanner" style="--r:1600/540"></div>
+            <div><h3>Banner form ứng tuyển</h3><p>Hiển thị ở đầu trang khi ứng viên điền form · gợi ý 1600×540.</p>
+              <div class="acts"><label class="btn line sm" for="up_formBanner"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Chọn ảnh</label></div>
+              <input type="file" id="up_formBanner" accept="image/*" hidden></div>
+          </div>
+          <div class="up">
+            <div class="thumb" id="th_welcomeBg" style="--r:16/9"></div>
+            <div><h3>Ảnh nền màn hình chào</h3><p>Phủ toàn màn hình phía sau thẻ chào · gợi ý 1920×1080.</p>
+              <div class="acts"><label class="btn line sm" for="up_welcomeBg"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Chọn ảnh</label>
+                <button type="button" class="btn line sm" id="rm_bg">Bỏ ảnh nền</button></div>
+              <input type="file" id="up_welcomeBg" accept="image/*" hidden></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card" id="s-welcome">
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <div><h2>Màn hình chào mừng</h2><p>Nội dung ứng viên thấy đầu tiên khi mở trang.</p></div></div>
+        <div class="cb">
+          <div class="row2">
+            <div class="fld"><label class="lb" for="f_title">Tiêu đề</label><input type="text" id="f_title"></div>
+            <div class="fld"><label class="lb" for="f_subtitle">Tiêu đề phụ</label><input type="text" id="f_subtitle"></div>
+          </div>
+          <div class="fld"><label class="lb" for="f_intro">Câu giới thiệu</label><textarea id="f_intro"></textarea></div>
+          <div class="fld"><label class="lb" for="f_highlights">Điểm nổi bật <small>(mỗi dòng một ý)</small></label><textarea id="f_highlights"></textarea></div>
+          <div class="row3">
+            <div class="fld" style="margin:0"><label class="lb" for="f_startText">Nút bắt đầu</label><input type="text" id="f_startText"></div>
+            <div class="fld" style="margin:0"><label class="lb" for="f_resumeText">Khi điền dở</label><input type="text" id="f_resumeText"></div>
+            <div class="fld" style="margin:0"><label class="lb" for="f_closedText">Khi ngưng nhận</label><input type="text" id="f_closedText"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="s-job">
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+          <div><h2>Tuyển dụng</h2><p>Trạng thái nhận hồ sơ, vị trí và kênh tiếp cận.</p></div></div>
+        <div class="cb">
+          <label class="sw"><input type="checkbox" id="f_recruiting"><i></i><div><b>Đang nhận hồ sơ</b><span>Tắt để tạm ngưng, ứng viên sẽ không bấm bắt đầu được.</span></div></label>
+          <div class="fld"><label class="lb">Vị trí tuyển dụng</label>
+            <div id="plist"></div>
+            <button type="button" class="btn line sm" id="padd" style="margin-top:6px">+ Thêm vị trí</button></div>
+          <div class="fld" style="margin:0"><label class="lb">Kênh biết đến tuyển dụng <small></small></label>
+            <div id="clist"></div>
+            <button type="button" class="btn line sm" id="cadd" style="margin-top:6px">+ Thêm kênh</button></div>
+        </div>
+      </div>
+
+      <div class="card" id="s-done">
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <div><h2>Màn hình "Ứng tuyển thành công"</h2><p>Nội dung ứng viên thấy sau khi nộp hồ sơ.</p></div></div>
+        <div class="cb">
+          <div class="fld"><label class="lb" for="d_title">Tiêu đề</label><input type="text" id="d_title"></div>
+          <div class="fld"><label class="lb" for="d_lead">Lời cảm ơn</label><textarea id="d_lead"></textarea></div>
+          <div class="fld"><label class="lb" for="d_flowTitle">Tiêu đề phần các bước</label><input type="text" id="d_flowTitle"></div>
+          <div class="fld"><label class="lb">Các bước tiếp theo <small>(kéo ⋮⋮ để đổi thứ tự; xóa trống tiêu đề để bỏ bước)</small></label>
+            <div id="dlist"></div>
+            <button type="button" class="btn line sm" id="dadd" style="margin-top:6px">+ Thêm bước</button></div>
+          <div class="fld"><label class="lb" for="d_closing">Lời kết</label><textarea id="d_closing"></textarea></div>
+          <div class="row2">
+            <div class="fld" style="margin:0"><label class="lb" for="d_regards">Lời chào cuối</label><input type="text" id="d_regards"></div>
+            <div class="fld" style="margin:0"><label class="lb" for="d_sign">Chữ ký</label><input type="text" id="d_sign"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="s-sheet">
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
+          <div><h2>Kết nối Google Sheet</h2><p>Nơi nhận hồ sơ ứng viên. Đổi sang Sheet mới khi sang năm tuyển dụng mới.</p></div></div>
+        <div class="cb">
+          <div class="fld" style="margin:0">
+            <label class="lb" for="folderUrl">Link hoặc ID thư mục Drive chứa CV <small>(để trống = dùng thư mục mặc định của script)</small></label>
+            <input type="text" id="folderUrl" placeholder="https://drive.google.com/drive/folders/..." autocomplete="off">
+            <div class="acts" style="margin:10px 0 18px;align-items:center">
+              <button type="button" class="btn line sm" id="folderTest">Kiểm tra thư mục</button>
+              <span class="mute" id="folderHint"></span>
+            </div>
+          </div>
+          <div class="fld" style="margin:0">
+            <label class="lb" for="sheetUrl">Link hoặc ID Google Sheet <small>(để trống = dùng Sheet mặc định của script)</small></label>
+            <input type="text" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/.../edit" autocomplete="off">
+            <div class="acts" style="margin-top:10px;align-items:center">
+              <button type="button" class="btn line sm" id="sheetTest">Kiểm tra kết nối</button>
+              <span class="mute" id="sheetHint"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="s-contact">
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <div><h2>Liên hệ</h2><p>Thông tin hiển thị ở nút hỗ trợ ứng viên.</p></div></div>
+        <div class="cb">
+          <div class="row2">
+            <div class="fld"><label class="lb" for="c_phone">Số điện thoại</label><input type="text" id="c_phone"></div>
+            <div class="fld"><label class="lb" for="c_email">Email</label><input type="text" id="c_email"></div>
+            <div class="fld" style="margin:0"><label class="lb" for="c_facebookName">Tên hiển thị Facebook</label><input type="text" id="c_facebookName"></div>
+            <div class="fld" style="margin:0"><label class="lb" for="c_facebookUrl">Link Facebook</label><input type="text" id="c_facebookUrl" placeholder="https://www.facebook.com/..."></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="prev">
+      <div class="card"><div class="cb">
+        <div class="seg">
+          <button type="button" class="on" data-v="w">Màn hình chào</button>
+          <button type="button" data-v="f">Form ứng tuyển</button>
+        </div>
+        <div id="pvWelcome">
+          <div class="pvbg" id="pvbg"><div class="pvc">
+            <img id="pvimg" alt="">
+            <div class="pb">
+              <h3 id="pvt"></h3><h4 id="pvs"></h4><p id="pvi"></p>
+              <ul id="pvh"></ul>
+              <span id="pvb"></span>
+            </div>
+          </div></div>
+        </div>
+        <div id="pvForm" hidden>
+          <div class="pvform"><div class="pvc">
+            <img id="pvform" alt="">
+            <div class="pb"><div class="sk s"></div><div class="sk"></div><div class="sk s"></div><div class="sk"></div><div class="sk s"></div><div class="sk"></div><div class="sk btn2"></div></div>
+          </div></div>
+        </div>
+        <div id="pvDone" hidden></div>
+        <p class="sub" style="margin:12px 0 0">Hiển thị bản nháp đang chỉnh sửa.</p>
+      </div></div>
+    </aside>
+  </div>
+</div>
+<div class="mv" id="acc" hidden>
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="accT">
+    <div class="mh"><h2 id="accT">Tài khoản của tôi</h2><button type="button" class="x" id="accX" aria-label="Đóng">×</button></div>
+    <div class="mb">
+      <div class="ac-av">
+        <span class="av big" id="avBig"></span>
+        <div><b id="accName"></b><small class="mute" id="accMail"></small>
+          <div class="acts" style="margin-top:8px"><label class="btn line sm" for="avUp">Chọn ảnh</label><button type="button" class="btn line sm" id="avRm">Xóa ảnh</button></div>
+          <input type="file" id="avUp" accept="image/*" hidden></div>
+      </div>
+      <div class="sec"><h3>Tên đăng nhập</h3>
+        <div class="inl"><input type="text" id="acU" placeholder="ví dụ: hai.nguyen" autocomplete="off"><button type="button" class="btn sm" id="acUs">Lưu</button></div>
+        <p class="mute" id="acUm">3–30 ký tự: chữ thường không dấu, số, dấu . _ -</p></div>
+      <div class="sec"><h3>Email đăng nhập và nhận thông báo</h3>
+        <div class="inl"><input type="email" id="acE" autocomplete="off"><button type="button" class="btn sm" id="acEs">Đổi email</button></div>
+        <p class="mute" id="acEm">Link đặt lại mật khẩu và thông báo bảo mật được gửi về email này.</p></div>
+      <div class="sec"><h3>Đổi mật khẩu</h3>
+        <input type="password" id="acP0" placeholder="Mật khẩu hiện tại" autocomplete="current-password">
+        <input type="password" id="acP1" placeholder="Mật khẩu mới (từ 8 ký tự, có chữ và số)" autocomplete="new-password">
+        <input type="password" id="acP2" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+        <div class="inl" style="justify-content:space-between;margin-top:4px"><span class="mute" id="acPm"></span><button type="button" class="btn sm" id="acPs">Đổi mật khẩu</button></div></div>
+    </div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+const SB = 'https://amogrhfejbpsrzdrntcv.supabase.co';
+const KEY = 'sb_publishable_qEPqEAzTSmcF5yPaCJwVpg_VrJ9aBYf';
+const BUCKET = 'site-assets';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyUJTJCvbNBxMSoHhHAMPrtui7E_ddMqiKSGJXzirppumn6_yIEzC4DwAaZjSPnu4uhCQ/exec';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DS = { title:'Ứng tuyển thành công!', lead:'Cảm ơn bạn đã quan tâm và lựa chọn VietArt F&B là nơi phát triển sự nghiệp!', flowTitle:'Quy trình tiếp theo',
+  steps:[
+    { title:'Xác nhận hồ sơ', desc:'Hồ sơ của bạn đã được ghi nhận vào hệ thống tuyển dụng của VietArt F&B.', icon:'mail' },
+    { title:'Xét duyệt hồ sơ', desc:'Bộ phận Tuyển dụng sẽ tiếp nhận và xem xét thông tin ứng tuyển của bạn.', icon:'doc' },
+    { title:'Liên hệ phỏng vấn', desc:'Nếu hồ sơ phù hợp với tiêu chí tuyển dụng, chúng tôi sẽ chủ động liên hệ qua số điện thoại hoặc email bạn đã cung cấp để trao đổi về các bước tiếp theo.', icon:'phone' }
+  ],
+  closing:'VietArt F&B rất mong có cơ hội đồng hành cùng bạn trên hành trình phát triển sự nghiệp!', regards:'Trân trọng,', sign:'BỘ PHẬN TUYỂN DỤNG – VIETART F&B' };
+const DK = ['title','lead','flowTitle','closing','regards','sign'];
+const normS = s => { s = s || {}; return { ...DS, ...s, steps:(Array.isArray(s.steps) ? s.steps : DS.steps).map(x => ({ title:x.title || '', desc:x.desc || '', icon:x.icon || 'mail' })) }; };
+const D = { success:DS, sheetId:'', folderId:'', welcomeBg:'', banner:'banner.png', formBanner:'banner.png', title:'', subtitle:'', intro:'', highlights:[], startText:'Bắt đầu ngay', resumeText:'Tiếp tục điền hồ sơ', closedText:'Hiện chưa nhận hồ sơ', recruiting:true, contact:{ phone:'', email:'', facebookName:'', facebookUrl:'' }, positions:[], channels:[] };
+const norm = d => ({ ...D, ...d, formBanner:d.formBanner || d.banner || D.formBanner, success:normS(d.success), contact:{ ...D.contact, ...(d.contact || {}) }, highlights:d.highlights || [], positions:d.positions || [], channels:d.channels || [] });
+const T = ['title','subtitle','intro','startText','resumeText','closedText'], C = ['phone','email','facebookName','facebookUrl'];
+const ROLES = { admin:'Quản trị viên', editor:'Nhân sự', viewer:'Chỉ xem' };
+let S = null, role = '', draft = null, dirty = false;
+
+/* Thông báo */
+let tt;
+function toast(m, bad){ const t = $('#toast'); t.textContent = m; t.className = bad ? 'bad' : ''; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 4500); }
+
+/* Đăng nhập và gọi API */
+async function auth(grant, body){
+  const r = await fetch(`${SB}/auth/v1/token?grant_type=${grant}`, { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:JSON.stringify(body) });
+  const j = await r.json();
+  if(!r.ok) throw new Error(j.error_description || j.msg || 'Đăng nhập thất bại.');
+  S = { access:j.access_token, refresh:j.refresh_token, exp:Date.now() + j.expires_in * 1000, uid:j.user.id, email:j.user.email };
+  sessionStorage.setItem('vaf_admin', JSON.stringify(S));
+}
+async function api(path, opt = {}){
+  if(S.exp - Date.now() < 60000) await auth('refresh_token', { refresh_token:S.refresh });
+  const r = await fetch(SB + path, { method:opt.method, body:opt.json ? JSON.stringify(opt.json) : opt.body,
+    headers:{ apikey:KEY, Authorization:'Bearer ' + S.access, ...(opt.json ? { 'Content-Type':'application/json' } : {}), ...opt.headers } });
+  if(!r.ok){ let m = 'Lỗi ' + r.status; try{ const j = await r.json(); m = j.message || j.msg || j.error_description || m; }catch(e){} throw new Error(m); }
+  return (r.headers.get('content-type') || '').includes('json') ? r.json() : null;
+}
+function logout(m){
+  sessionStorage.removeItem('vaf_admin'); S = null; dirty = false;
+  $('#panel').hidden = true; $('#login').hidden = false; $('#lerr').textContent = m || ''; $('#pw').value = '';
+}
+async function boot(){
+  const me = await api('/rest/v1/admins?select=role');
+  if(!me.length) return logout('Tài khoản này chưa được cấp quyền quản trị.');
+  role = me[0].role;
+  try{ PROF = (await api('/rest/v1/admin_profiles?select=username,avatar_url'))[0] || {}; }catch(x){ PROF = {}; }
+  const rows = await api('/rest/v1/site_content?id=eq.draft&select=data');
+  draft = norm(rows[0] ? rows[0].data : {});
+  $('#login').hidden = true; $('#panel').hidden = false;
+  paintUser();
+  fill();
+  if(role === 'viewer'){
+    document.querySelectorAll('#forms input,#forms textarea,#forms button,#forms select').forEach(e => e.disabled = true);
+    $('#save').hidden = $('#pub').hidden = true;
+  }
+}
+/* ===== Đăng nhập, quên mật khẩu, đặt mật khẩu mới ===== */
+const ADMIN_URL = 'https://vietartungtuyenoffice.netlify.app/admin.html';
+let PROF = {};
+const VI = [[/invalid login credentials/i,'Sai tên đăng nhập hoặc mật khẩu.'],[/different from the old|same as the old/i,'Mật khẩu mới phải khác mật khẩu cũ.'],
+  [/at least \d+/i,'Mật khẩu quá ngắn.'],[/rate limit|too many|after \d+ seconds/i,'Thao tác quá nhiều lần, hãy thử lại sau ít phút.'],
+  [/duplicate|unique/i,'Tên đăng nhập này đã có người dùng.'],[/check constraint/i,'Tên đăng nhập chỉ gồm chữ thường, số, dấu . _ - (3–30 ký tự).'],
+  [/already (been )?registered|already exists/i,'Email này đã được dùng.'],[/expired|invalid.*(token|link)/i,'Link đã hết hạn hoặc không hợp lệ.']];
+const vi = m => { const h = VI.find(x => x[0].test(String(m))); return h ? h[1] : m; };
+const pwOk = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
+const say = (el, m, bad) => { el.textContent = m; el.style.color = bad ? 'var(--err)' : 'var(--ok)'; };
+
+function view(v){
+  ['lf','ff','rf'].forEach(k => $('#' + k).hidden = k !== v);
+  ['lerr','ferr','rerr'].forEach(k => { $('#' + k).textContent = ''; $('#' + k).style.color = ''; });
+}
+$('#toFgt').onclick = () => { $('#fe').value = $('#em').value; view('ff'); };
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => view('lf'));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.eye'); if(!b) return;
+  const i = $('#' + b.dataset.t); i.type = i.type === 'password' ? 'text' : 'password';
+});
+
+/* Tên đăng nhập → email (có "@" thì dùng luôn) */
+async function resolveEmail(id){
+  id = id.trim();
+  if(id.includes('@')) return id;
+  const r = await fetch(`${SB}/rest/v1/rpc/login_email`, { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:JSON.stringify({ p_username:id }) });
+  return r.ok ? await r.json() : null;
+}
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); $('#lerr').textContent = ''; $('#lbtn').disabled = true;
+  try{
+    const email = await resolveEmail($('#em').value);
+    if(!email) throw new Error('Sai tên đăng nhập hoặc mật khẩu.');
+    await auth('password', { email, password:$('#pw').value }); await boot();
+  }catch(x){ $('#lerr').textContent = vi(x.message); }
+  $('#lbtn').disabled = false;
+};
+
+/* Quên mật khẩu: luôn báo giống nhau để không lộ tài khoản nào có thật */
+function cooldown(b, n){
+  b.disabled = true; b.textContent = `Gửi lại sau ${n}s`;
+  const t = setInterval(() => { n--; if(n <= 0){ clearInterval(t); b.disabled = false; b.textContent = 'Gửi link đặt lại mật khẩu'; } else b.textContent = `Gửi lại sau ${n}s`; }, 1000);
+}
+$('#ff').onsubmit = async e => {
+  e.preventDefault(); const er = $('#ferr'); er.textContent = ''; $('#fbtn').disabled = true;
+  try{
+    const email = await resolveEmail($('#fe').value);
+    if(email){
+      const r = await fetch(`${SB}/auth/v1/recover?redirect_to=${encodeURIComponent(ADMIN_URL)}`, { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:JSON.stringify({ email }) });
+      if(!r.ok){ const j = await r.json().catch(() => ({})); throw new Error(j.msg || j.message || 'Lỗi ' + r.status); }
+    }
+    say(er, 'Nếu thông tin đúng, link đặt lại mật khẩu đã được gửi tới email của tài khoản. Hãy kiểm tra cả mục Spam.');
+    cooldown($('#fbtn'), 60);
+  }catch(x){ say(er, vi(x.message), 1); $('#fbtn').disabled = false; }
+};
+
+/* Đặt mật khẩu mới sau khi bấm link trong email */
+$('#rf').onsubmit = async e => {
+  e.preventDefault(); const er = $('#rerr'); er.textContent = '';
+  const a = $('#rp1').value;
+  if(!pwOk(a)) return say(er, 'Mật khẩu cần từ 8 ký tự, gồm cả chữ và số.', 1);
+  if(a !== $('#rp2').value) return say(er, 'Hai mật khẩu chưa khớp.', 1);
+  $('#rbtn').disabled = true;
+  try{
+    await api('/auth/v1/user', { method:'PUT', json:{ password:a } });
+    sessionStorage.setItem('vaf_admin', JSON.stringify(S)); await boot(); toast('Đã đặt mật khẩu mới.');
+  }catch(x){ say(er, vi(x.message), 1); }
+  $('#rbtn').disabled = false;
+};
+async function hashFlow(){
+  const h = new URLSearchParams(location.hash.slice(1)), t = h.get('access_token');
+  history.replaceState(null, '', location.pathname + location.search);
+  if(!t){ view('lf'); say($('#lerr'), 'Link không hợp lệ hoặc đã hết hạn. Hãy bấm "Quên mật khẩu?" để gửi lại.', 1); return; }
+  S = { access:t, refresh:h.get('refresh_token'), exp:Date.now() + (+h.get('expires_in') || 3600) * 1000, uid:'', email:'' };
+  try{
+    const u = await api('/auth/v1/user'); S.uid = u.id; S.email = u.email;
+    if(h.get('type') === 'recovery'){ view('rf'); return; }
+    sessionStorage.setItem('vaf_admin', JSON.stringify(S)); await boot(); toast('Đã xác nhận thay đổi.');
+  }catch(x){ S = null; view('lf'); say($('#lerr'), vi(x.message), 1); }
+}
+$('#out').onclick = () => logout();
+
+/* ===== Menu tài khoản và cửa sổ "Tài khoản của tôi" ===== */
+function paintAv(el){ const u = PROF.avatar_url; el.style.backgroundImage = u ? `url(${JSON.stringify(u)})` : ''; el.textContent = u ? '' : ((PROF.username || S.email || '?')[0] || '?').toUpperCase(); }
+function paintUser(){
+  const nm = PROF.username || (S.email || '').split('@')[0];
+  $('#umName').textContent = nm; $('#umRole').textContent = ROLES[role] || role;
+  $('#accName').textContent = nm; $('#accMail').textContent = S.email;
+  paintAv($('#avTop')); paintAv($('#avBig'));
+}
+$('#umb').onclick = () => { const o = $('#umm').hidden; $('#umm').hidden = !o; $('#umb').setAttribute('aria-expanded', String(o)); };
+const accClose = () => { $('#acc').hidden = true; };
+$('#openAcc').onclick = () => { $('#acU').value = PROF.username || ''; $('#acE').value = S.email || ''; $('#umm').hidden = true; $('#acc').hidden = false; };
+$('#accX').onclick = accClose;
+$('#acc').addEventListener('click', e => { if(e.target.id === 'acc') accClose(); });
+document.addEventListener('click', e => { if(!e.target.closest('#um')) $('#umm').hidden = true; });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ accClose(); $('#umm').hidden = true; } });
+
+async function saveProf(p){
+  const r = await api('/rest/v1/admin_profiles?on_conflict=user_id', { method:'POST', json:{ user_id:S.uid, ...PROF, ...p, updated_at:new Date().toISOString() }, headers:{ Prefer:'resolution=merge-duplicates,return=representation' } });
+  PROF = { username:r[0].username, avatar_url:r[0].avatar_url }; paintUser();
+}
+$('#acUs').onclick = async () => {
+  const v = $('#acU').value.trim().toLowerCase(), m = $('#acUm');
+  if(!/^[a-z0-9._-]{3,30}$/.test(v)) return say(m, 'Chỉ gồm chữ thường không dấu, số, dấu . _ - (3–30 ký tự).', 1);
+  try{ await saveProf({ username:v }); say(m, `✓ Đã lưu. Lần sau bạn có thể đăng nhập bằng "${v}".`); }
+  catch(x){ say(m, vi(x.message), 1); }
+};
+$('#acEs').onclick = async () => {
+  const v = $('#acE').value.trim(), m = $('#acEm');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return say(m, 'Email chưa đúng định dạng.', 1);
+  if(v.toLowerCase() === (S.email || '').toLowerCase()) return say(m, 'Đây đang là email hiện tại.', 1);
+  try{
+    await api('/auth/v1/user?redirect_to=' + encodeURIComponent(ADMIN_URL), { method:'PUT', json:{ email:v } });
+    say(m, `✓ Đã gửi link xác nhận. Email chỉ đổi sau khi bạn bấm link trong thư (có thể cần xác nhận ở cả email cũ và mới).`);
+  }catch(x){ say(m, vi(x.message), 1); }
+};
+$('#acPs').onclick = async () => {
+  const m = $('#acPm'), a = $('#acP0').value, b = $('#acP1').value;
+  if(!a) return say(m, 'Hãy nhập mật khẩu hiện tại.', 1);
+  if(!pwOk(b)) return say(m, 'Mật khẩu mới cần từ 8 ký tự, gồm cả chữ và số.', 1);
+  if(b !== $('#acP2').value) return say(m, 'Hai mật khẩu mới chưa khớp.', 1);
+  if(b === a) return say(m, 'Mật khẩu mới phải khác mật khẩu cũ.', 1);
+  $('#acPs').disabled = true;
+  try{
+    try{ await auth('password', { email:S.email, password:a }); }catch(x){ throw new Error('Mật khẩu hiện tại chưa đúng.'); }
+    await api('/auth/v1/user', { method:'PUT', json:{ password:b } });
+    ['acP0','acP1','acP2'].forEach(k => $('#' + k).value = ''); say(m, '✓ Đã đổi mật khẩu.');
+  }catch(x){ say(m, vi(x.message), 1); }
+  $('#acPs').disabled = false;
+};
+
+/* Ảnh đại diện: cắt vuông, thu nhỏ, tải lên */
+function cropSq(file, n){
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onerror = () => no(new Error('File không phải ảnh hợp lệ.'));
+    img.onload = () => {
+      URL.revokeObjectURL(u);
+      const s = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = n;
+      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, n, n);
+      c.toBlob(b => b ? ok(b) : no(new Error('Không xử lý được ảnh.')), 'image/webp', .85);
+    };
+    img.src = u;
+  });
+}
+$('#avUp').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  toast('Đang tải ảnh lên…');
+  try{
+    const b = await cropSq(f, 320), name = `avatar-${S.uid}-${Date.now()}.webp`;
+    await api(`/storage/v1/object/${BUCKET}/${name}`, { method:'POST', body:b, headers:{ 'Content-Type':'image/webp' } });
+    await saveProf({ avatar_url:`${SB}/storage/v1/object/public/${BUCKET}/${name}` });
+    toast('Đã cập nhật ảnh đại diện.');
+  }catch(x){ toast(vi(x.message), true); }
+};
+$('#avRm').onclick = async () => {
+  try{ await saveProf({ avatar_url:null }); toast('Đã xóa ảnh đại diện.'); }catch(x){ toast(vi(x.message), true); }
+};
+
+/* Google Sheet: nhận link hoặc ID */
+const sheetId = s => { s = String(s || '').trim(); const m = s.match(/\/d\/([\w-]{20,})/); return m ? m[1] : s; };
+const hint = (m, c) => { const h = $('#sheetHint'); h.textContent = m; h.style.color = c || ''; };
+$('#sheetUrl').addEventListener('change', () => { $('#sheetUrl').value = draft.sheetId; });
+
+/* Thư mục Drive chứa CV */
+const folderId = s => { s = String(s || '').trim(); const m = s.match(/\/folders\/([\w-]{20,})/) || s.match(/[?&]id=([\w-]{20,})/); return m ? m[1] : s; };
+$('#folderUrl').addEventListener('change', () => { $('#folderUrl').value = draft.folderId; });
+$('#folderTest').onclick = async () => {
+  read(); const id = draft.folderId, h = $('#folderHint');
+  const say = (m, c) => { h.textContent = m; h.style.color = c || ''; };
+  if(!id) return say('Chưa nhập link hoặc ID.', 'var(--err)');
+  if(!/^[\w-]{20,}$/.test(id)) return say('Link/ID chưa đúng định dạng.', 'var(--err)');
+  say('Đang kiểm tra…');
+  try{
+    const r = await fetch(`${API_URL}?action=check&folderId=${encodeURIComponent(id)}`);
+    const j = await r.json();
+    j.ok ? say('✓ Kết nối được thư mục: ' + j.folder, 'var(--ok)') : say(j.error || 'Không mở được thư mục này.', 'var(--err)');
+  }catch(x){ say('Không gọi được script. Kiểm tra lại bản triển khai.', 'var(--err)'); }
+};
+$('#sheetTest').onclick = async () => {
+  read(); const id = draft.sheetId;
+  if(!id) return hint('Chưa nhập link hoặc ID.', 'var(--err)');
+  if(!/^[\w-]{20,}$/.test(id)) return hint('Link/ID chưa đúng định dạng.', 'var(--err)');
+  hint('Đang kiểm tra…');
+  try{
+    const r = await fetch(`${API_URL}?action=check&sheetId=${encodeURIComponent(id)}`);
+    const j = await r.json();
+    j.ok ? hint('✓ Kết nối được: ' + j.name, 'var(--ok)') : hint(j.error || 'Không mở được Sheet này.', 'var(--err)');
+  }catch(x){ hint('Không gọi được script. Kiểm tra lại bản triển khai.', 'var(--err)'); }
+};
+
+/* Điền và đọc biểu mẫu */
+const lines = s => s.split('\n').map(x => x.trim()).filter(Boolean);
+function fill(){
+  T.forEach(k => $('#f_' + k).value = draft[k]);
+  C.forEach(k => $('#c_' + k).value = draft.contact[k]);
+  $('#f_highlights').value = draft.highlights.join('\n');
+  $('#f_recruiting').checked = draft.recruiting !== false;
+  $('#sheetUrl').value = draft.sheetId || '';
+  $('#folderUrl').value = draft.folderId || '';
+  DK.forEach(k => $('#d_' + k).value = draft.success[k]);
+  renderPos(); renderCh(); renderSteps(); preview(); stat();
+}
+function read(){
+  T.forEach(k => draft[k] = $('#f_' + k).value.trim());
+  C.forEach(k => draft.contact[k] = $('#c_' + k).value.trim());
+  draft.highlights = lines($('#f_highlights').value);
+  draft.recruiting = $('#f_recruiting').checked;
+  DK.forEach(k => draft.success[k] = $('#d_' + k).value.trim());
+  draft.sheetId = sheetId($('#sheetUrl').value);
+  draft.folderId = folderId($('#folderUrl').value);
+}
+function stat(){ const s = $('#st'); s.textContent = dirty ? 'Có thay đổi chưa lưu' : 'Đã lưu'; s.className = dirty ? 'dirty' : ''; }
+function touch(){ dirty = true; stat(); preview(); }
+$('#forms').addEventListener('input', e => { if(e.target.type === 'file') return; read(); touch(); });
+window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+/* Kéo thả dùng chung */
+const GRIP = '<span class="drag" draggable="true" title="Kéo để đổi thứ tự">⋮⋮</span>';
+function sortable(box, move){
+  let from = null;
+  box.addEventListener('dragstart', e => {
+    const h = e.target.closest('.drag'); if(!h) return;
+    if(role === 'viewer'){ e.preventDefault(); return; }
+    const row = h.closest('.prow'); from = +row.dataset.i;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(from));
+    e.dataTransfer.setDragImage(row, 20, 20);
+    setTimeout(() => row.classList.add('dragging'), 0);
+  });
+  box.addEventListener('dragover', e => {
+    if(from === null) return;
+    e.preventDefault();
+    box.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+    const r = e.target.closest('.prow'); if(r) r.classList.add('over');
+  });
+  box.addEventListener('drop', e => {
+    if(from === null) return;
+    e.preventDefault();
+    const r = e.target.closest('.prow'), to = r ? +r.dataset.i : null, f = from;
+    from = null;
+    if(to !== null && to !== f) move(f, to);
+  });
+  box.addEventListener('dragend', () => {
+    from = null;
+    box.querySelectorAll('.dragging,.over').forEach(x => x.classList.remove('dragging', 'over'));
+  });
+}
+const moveItem = (arr, f, t) => arr.splice(t, 0, arr.splice(f, 1)[0]);
+
+/* Vị trí tuyển dụng */
+function renderPos(){
+  $('#plist').innerHTML = draft.positions.map((p, i) =>
+    `<div class="prow${p.open === false ? ' closed' : ''}" data-i="${i}">${GRIP}
+    <input type="text" class="pn" data-i="${i}" value="${esc(p.name)}" placeholder="Tên vị trí (xóa trống để bỏ vị trí)" aria-label="Tên vị trí">
+    <label class="cl"><input type="checkbox" class="pc" data-i="${i}" ${p.open === false ? 'checked' : ''}><span>Đóng</span></label></div>`).join('') || '<p class="mute">Chưa có vị trí nào.</p>';
+}
+$('#plist').addEventListener('input', e => {
+  const i = e.target.dataset.i;
+  if(e.target.classList.contains('pn')) draft.positions[i].name = e.target.value;
+  if(e.target.classList.contains('pc')){
+    draft.positions[i].open = !e.target.checked;
+    e.target.closest('.prow').classList.toggle('closed', e.target.checked);
+  }
+});
+sortable($('#plist'), (f, t) => { moveItem(draft.positions, f, t); renderPos(); touch(); });
+$('#padd').onclick = () => { draft.positions.push({ name:'', open:true }); renderPos(); touch(); };
+
+/* Kênh biết đến tuyển dụng */
+function renderCh(){
+  $('#clist').innerHTML = draft.channels.map((c, i) =>
+    `<div class="prow" data-i="${i}">${GRIP}
+    <input type="text" class="cn" data-i="${i}" value="${esc(c)}" placeholder="Tên kênh (xóa trống để bỏ kênh)" aria-label="Tên kênh"></div>`).join('') || '<p class="mute">Chưa có kênh nào.</p>';
+}
+$('#clist').addEventListener('input', e => {
+  if(e.target.classList.contains('cn')) draft.channels[e.target.dataset.i] = e.target.value;
+});
+sortable($('#clist'), (f, t) => { moveItem(draft.channels, f, t); renderCh(); touch(); });
+$('#cadd').onclick = () => { draft.channels.push(''); renderCh(); touch(); };
+
+/* Các bước ở màn hình hoàn tất */
+const ICN = { mail:'Thư', doc:'Hồ sơ', phone:'Điện thoại', calendar:'Lịch', check:'Dấu tích', users:'Con người' };
+function renderSteps(){
+  $('#dlist').innerHTML = draft.success.steps.map((s, i) =>
+    `<div class="prow st" data-i="${i}">${GRIP}<div class="bx"><div class="t2"><select class="si" data-i="${i}" aria-label="Biểu tượng">${Object.keys(ICN).map(k => `<option value="${k}"${s.icon === k ? ' selected' : ''}>${ICN[k]}</option>`).join('')}</select><input type="text" class="stt" data-i="${i}" value="${esc(s.title)}" placeholder="Tiêu đề bước" aria-label="Tiêu đề bước"></div><textarea class="sd" data-i="${i}" placeholder="Mô tả bước" aria-label="Mô tả bước">${esc(s.desc)}</textarea></div></div>`).join('')
+    || '<p class="mute">Chưa có bước nào, phần các bước sẽ được ẩn.</p>';
+}
+$('#dlist').addEventListener('input', e => {
+  const s = draft.success.steps[e.target.dataset.i]; if(!s) return;
+  if(e.target.classList.contains('si')) s.icon = e.target.value;
+  if(e.target.classList.contains('stt')) s.title = e.target.value;
+  if(e.target.classList.contains('sd')) s.desc = e.target.value;
+});
+sortable($('#dlist'), (f, t) => { moveItem(draft.success.steps, f, t); renderSteps(); touch(); });
+$('#dadd').onclick = () => { draft.success.steps.push({ title:'', desc:'', icon:'check' }); renderSteps(); touch(); };
+
+/* Ảnh: thu nhỏ, nén, tải lên */
+function compress(file, maxW){
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onerror = () => no(new Error('File không phải ảnh hợp lệ.'));
+    img.onload = () => {
+      URL.revokeObjectURL(u);
+      const w = Math.min(maxW, img.width), c = document.createElement('canvas');
+      c.width = w; c.height = Math.round(img.height * w / img.width);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      let q = .85;
+      const go = () => c.toBlob(b => {
+        if(!b) return no(new Error('Không xử lý được ảnh.'));
+        if(b.size > 1000000 && q > .4){ q -= .1; return go(); }
+        b.size > 1000000 ? no(new Error('Ảnh vẫn quá nặng sau khi nén, hãy chọn ảnh nhỏ hơn.')) : ok(b);
+      }, 'image/webp', q);
+      go();
+    };
+    img.src = u;
+  });
+}
+async function upload(kind, file){
+  const b = await compress(file, kind === 'welcomeBg' ? 1920 : 1600);
+  const name = `${kind}-${Date.now()}.${b.type.split('/')[1] || 'webp'}`;
+  await api(`/storage/v1/object/${BUCKET}/${name}`, { method:'POST', body:b, headers:{ 'Content-Type':b.type } });
+  return `${SB}/storage/v1/object/public/${BUCKET}/${name}`;
+}
+['banner','formBanner','welcomeBg'].forEach(k => $('#up_' + k).onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  toast('Đang tải ảnh lên…');
+  try{ draft[k] = await upload(k, f); touch(); toast('Đã tải ảnh lên. Nhớ bấm Lưu nháp.'); }
+  catch(x){ toast(x.message, true); }
+});
+$('#rm_bg').onclick = () => { draft.welcomeBg = ''; touch(); };
+
+/* Xem trước */
+function preview(){
+  const d = draft, open = d.positions.filter(p => p.open !== false && p.name.trim());
+  const bg = u => u ? `url(${JSON.stringify(u)})` : '';
+  $('#pvbg').style.backgroundImage = bg(d.welcomeBg);
+  $('#pvimg').src = d.banner;
+  $('#pvform').src = d.formBanner;
+  $('#th_banner').style.backgroundImage = bg(d.banner);
+  $('#th_formBanner').style.backgroundImage = bg(d.formBanner);
+  $('#th_welcomeBg').style.backgroundImage = bg(d.welcomeBg);
+  $('#th_welcomeBg').textContent = d.welcomeBg ? '' : 'Chưa có (dùng nền mặc định)';
+  $('#pvt').textContent = d.title; $('#pvs').textContent = d.subtitle; $('#pvi').textContent = d.intro;
+  $('#pvh').innerHTML = d.highlights.map(h => `<li>${esc(h)}</li>`).join('');
+  $('#pvb').textContent = d.recruiting && open.length ? d.startText : d.closedText;
+  const S = d.success;
+  $('#pvDone').innerHTML = `<div class="pvc"><div class="pb" style="text-align:center"><h3>${esc(S.title)}</h3><p style="color:var(--ink);font-weight:600">${esc(S.lead)}</p>${S.steps.length ? `<h4 style="margin-top:14px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;font-size:11px">${esc(S.flowTitle)}</h4>` : ''}<div class="pvs">${S.steps.map((s, i) => `<div class="pvst c${i % 3}"><i>${i + 1}</i><div><b>${esc(s.title)}</b><span>${esc(s.desc)}</span></div></div>`).join('')}</div><p style="font-style:italic">${esc(S.closing)}</p><p style="margin:2px 0;font-size:12px;font-style:italic">${esc(S.regards)}</p><p style="margin:0;font-size:11px;font-weight:700;color:var(--td)">${esc(S.sign)}</p></div></div>`;
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  $('#pvWelcome').hidden = b.dataset.v !== 'w';
+  $('#pvForm').hidden = b.dataset.v !== 'f';
+  $('#pvDone').hidden = b.dataset.v !== 'd';
+});
+
+/* Lưu và đăng */
+async function put(id){
+  const r = await api(`/rest/v1/site_content?id=eq.${id}&select=id`, { method:'PATCH', json:{ data:draft, updated_at:new Date().toISOString() }, headers:{ Prefer:'return=representation' } });
+  if(!r || !r.length) throw new Error('Bạn không có quyền sửa nội dung.');
+}
+function check(){
+  read();
+  draft.positions = draft.positions.filter(p => p.name.trim());
+  draft.channels = draft.channels.map(c => c.trim()).filter(Boolean);
+  draft.success.steps = draft.success.steps.filter(s => s.title.trim());
+  renderSteps();
+  renderPos(); renderCh();
+  if(!draft.title) return 'Tiêu đề không được để trống.';
+  if(!draft.success.title) return 'Tiêu đề màn hình "Ứng tuyển thành công" không được để trống.';
+  if(!draft.channels.length) return 'Cần ít nhất một kênh biết đến tuyển dụng.';
+  if(draft.recruiting && !draft.positions.some(p => p.open !== false)) return 'Đang nhận hồ sơ nhưng chưa có vị trí nào mở.';
+  if(draft.contact.facebookUrl && !/^https?:\/\//i.test(draft.contact.facebookUrl)) return 'Link Facebook phải bắt đầu bằng https://';
+  if(draft.sheetId && !/^[\w-]{20,}$/.test(draft.sheetId)) return 'Link/ID Google Sheet chưa đúng định dạng.';
+  if(draft.folderId && !/^[\w-]{20,}$/.test(draft.folderId)) return 'Link/ID thư mục Drive chưa đúng định dạng.';
+  return '';
+}
+function busy(b){ $('#save').disabled = $('#pub').disabled = b; }
+$('#save').onclick = async () => {
+  const m = check(); if(m) return toast(m, true);
+  busy(true);
+  try{ await put('draft'); dirty = false; stat(); toast('Đã lưu nháp.'); }catch(x){ toast(x.message, true); }
+  busy(false);
+};
+$('#pub').onclick = async () => {
+  const m = check(); if(m) return toast(m, true);
+  if(!confirm('Đăng nội dung này lên trang ứng viên?')) return;
+  busy(true);
+  try{
+    await put('draft'); await put('published');
+    await api('/rest/v1/content_history', { method:'POST', json:{ data:draft, published_by:S.uid }, headers:{ Prefer:'return=minimal' } });
+    dirty = false; stat(); toast('Đã đăng. Trang ứng viên cập nhật khi tải lại.');
+  }catch(x){ toast(x.message, true); }
+  busy(false);
+};
+
+/* Khôi phục phiên đăng nhập */
+try{ S = JSON.parse(sessionStorage.getItem('vaf_admin') || 'null'); }catch(e){ S = null; }
+if(/(^#|&)(access_token|error)=/.test(location.hash)) hashFlow();
+else if(S) boot().catch(() => logout());
+</script>
+</body>
+</html>

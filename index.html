@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ứng tuyển cùng VietArt F&B</title>
+<link rel="icon" type="image/svg+xml" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1A6B7C;--teal-d:#14535F;--teal-l:#E8F2F4;--yellow:#FFC400;--ink:#1B2733;--mute:#6B7885;--line:#D9E1E7;--bg:#F2F5F7;--err:#D32F2F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.page{max-width:600px;margin:0 auto;padding:20px 16px 48px}
+/* Màn hình chào mừng */
+.welcome{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px;overflow:hidden;background-color:#14535F;background-image:linear-gradient(135deg,#0F4C58 0%,#1A6B7C 55%,#2A9AAE 100%);background-size:cover;background-position:center;transition:opacity .35s ease}
+.welcome::before{content:'';position:absolute;inset:0;background:rgba(10,45,53,.4);opacity:0;pointer-events:none}
+.welcome.has-bg::before{opacity:1}
+.welcome::after{content:'';position:absolute;inset:-10%;background:radial-gradient(circle at 15% 20%,rgba(255,196,0,.2),transparent 40%),radial-gradient(circle at 85% 80%,rgba(127,203,214,.3),transparent 45%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.welcome.leave{opacity:0}
+.wcard{position:relative;z-index:1;width:100%;max-width:560px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(8,35,42,.35);animation:rise .6s ease both}
+.wcard img{display:block;width:100%;height:auto}
+.wbody{padding:28px 28px 24px;text-align:center}
+.wbody h1{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:.02em;color:var(--teal-d)}
+.wbody h2{margin:4px 0 0;font-size:20px;font-weight:600;color:var(--ink)}
+.wbody p{margin:14px auto 0;max-width:420px;color:var(--mute);font-size:15px}
+.whl{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0}
+.whl li{background:var(--teal-l);color:var(--teal-d);font-size:13px;font-weight:500;padding:6px 14px;border-radius:999px}
+.wbtn{position:relative;overflow:hidden;animation:bob 2.4s ease-in-out infinite;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;min-height:52px;padding:0 40px;border:0;border-bottom:3px solid var(--yellow);border-radius:10px;background:var(--teal-d);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(20,83,95,.3);transition:background .15s}
+.wbtn:hover{background:var(--teal)}
+.wbtn::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,196,0,.55),rgba(255,255,255,.65),rgba(255,196,0,.55),transparent);transform:skewX(-20deg);animation:sweep 2.6s ease-in-out infinite;pointer-events:none}
+.wbtn>*{position:relative;z-index:1}
+.wbtn:disabled{animation:none}
+.wbtn:disabled::after{display:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sweep{0%{left:-70%}60%,100%{left:130%}}
+.wbtn:disabled{opacity:.6;cursor:not-allowed;transform:none;border-bottom-color:#B9C6CF}
+.wbtn:disabled:hover{background:var(--teal-d)}
+.welcome.wait .wcard{visibility:hidden}
+.wbtn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wbody .wcontact{margin-top:18px;font-size:12.5px}
+.page.enter{animation:rise .5s ease both}
+@keyframes drift{to{transform:scale(1.12) translate(2%,-2%)}}
+@media(max-width:480px){.wbody{padding:22px 18px 20px}.wbody h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.welcome::after,.wcard,.page.enter,.wbtn,.wbtn::after{animation:none}}
+
+/* Đầu trang */
+.head{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.banner{display:block;width:100%;height:auto}
+
+/* Form */
+.card{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.fld{margin-bottom:18px;scroll-margin-top:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--teal-d)}
+label b{color:var(--err);font-weight:600}
+.opt{color:var(--mute);font-weight:400}
+.in{position:relative}
+.ic{position:absolute;left:14px;top:13px;width:19px;height:19px;stroke:#7E8B97;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+input[type=text],input[type=email],input[type=tel],textarea,.combo-btn{width:100%;min-height:46px;border:1px solid var(--line);border-radius:8px;padding:11px 14px 11px 42px;font:inherit;font-size:15px;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+::placeholder{color:#97A3AE;font-size:13.5px}
+textarea{min-height:104px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.bad input,.bad textarea,.bad .combo-btn{border-color:var(--err)}
+.err{display:block;color:var(--err);font-size:13px;margin-top:5px}
+.err:empty{display:none}
+.hint{text-align:right;font-size:12px;color:var(--mute);margin-top:4px}
+.ta .ic{top:14px}
+
+/* Danh sách vị trí */
+.combo{position:relative}
+.combo-btn{display:block;text-align:left;cursor:pointer;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7885' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.combo-btn .ph{color:#97A3AE;font-size:13.5px}
+.combo-btn:hover{border-color:#B9C6CF}
+.combo-btn[aria-expanded=true]{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.combo-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(27,39,51,.16);padding:8px}
+.combo-pop .in{margin-bottom:6px}
+.combo-pop input{min-height:42px}
+.combo-list{max-height:290px;overflow-y:auto}
+.pi{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);padding:9px 10px;border-radius:6px;cursor:pointer}
+.pi:hover{background:var(--bg)}
+.pi strong{display:block;font-size:14.5px;font-weight:600}
+.pi.sel{background:var(--teal-l)}
+.pi.sel strong::after{content:' ✓';color:var(--teal)}
+.empty{padding:12px 10px;color:var(--mute);font-size:14px}
+
+/* Tải CV */
+.drop{border:1.5px dashed #AFC0CA;border-radius:10px;padding:22px 16px 18px;text-align:center;cursor:pointer;background:#FAFCFD;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:var(--teal-l)}
+.drop svg{width:42px;height:42px;stroke:var(--teal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop strong{display:block;font-size:15px;margin:2px 0 8px}
+.drop .or{font-size:13px;color:var(--mute);margin-right:8px}
+.pill{display:inline-block;border:1px solid var(--yellow);background:#FFF6D6;color:var(--ink);font:600 13.5px Inter,sans-serif;padding:6px 16px;border-radius:999px;cursor:pointer}
+.pill:hover{background:#FFEDAA}
+.drop small{display:block;margin-top:10px;color:var(--mute);font-size:12px}
+.fok{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #2E9E6B;border-radius:12px;background:#F0FAF4;animation:rise .35s ease both}
+.fty{flex:none;width:48px;height:56px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 12px Inter,sans-serif;letter-spacing:.04em}
+.fty.pdf{background:linear-gradient(135deg,#E5484D,#C62828)}
+.fty.doc{background:linear-gradient(135deg,#3B82F6,#1D5FBF)}
+.fin{flex:1;min-width:0}
+.fin b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fin small{display:block;color:var(--mute);font-size:12.5px}
+.fin em{display:flex;align-items:center;gap:6px;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:600;color:#1E7B4B}
+.fin em svg{flex:none;width:16px;height:16px;fill:none;stroke:#1E7B4B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fac{display:flex;flex-direction:column;gap:2px;flex:none}
+.fac button{border:0;background:none;cursor:pointer;font:600 13px Inter,sans-serif;padding:4px 8px;border-radius:6px;color:var(--teal)}
+.fac button:hover{background:#fff}
+.fac #fileDel{color:var(--err)}
+@media(max-width:480px){.fok{flex-wrap:wrap}.fac{flex-direction:row;width:100%;justify-content:flex-end}}
+
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--ink);cursor:pointer;margin:0}
+.chk input{margin-top:2px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+/* Nút gửi */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--teal);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--teal-d)}
+.btn:disabled{opacity:.65;cursor:wait}
+.btn svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#sendErr{text-align:center;margin-top:10px}
+
+/* Hoàn tất */
+.done{text-align:center;padding:10px 0 4px}
+.done>*{animation:rise .55s ease both}
+.done>:nth-child(n+3){animation-delay:.25s}
+.seal{position:relative;width:104px;height:104px;margin:4px auto 0;display:grid;place-items:center}
+.tick{position:relative;z-index:2;width:84px;height:84px;filter:drop-shadow(0 8px 16px rgba(245,168,0,.4))}
+.tick-c{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.tick-p{fill:none;stroke:#14535F;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:0;animation:draw .5s .45s ease-out both}
+.ring{position:absolute;inset:10px;border-radius:50%;border:2px solid #FFC400;opacity:0;animation:ring 1.7s .4s ease-out 2}
+.ring.r2{border-color:#1A6B7C;animation-delay:.8s}
+.burst{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1}
+.burst b{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:fly 1.2s cubic-bezier(.15,.8,.3,1) forwards}
+.shine{margin:14px 0 8px;font-size:29px;font-weight:700;line-height:1.25;background:linear-gradient(90deg,#1A6B7C 0%,#2A9AAE 25%,#F2B705 50%,#2A9AAE 75%,#1A6B7C 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 3.2s linear infinite}
+.done .lead{font-size:17px;font-weight:600;margin:0 0 6px}
+.sync{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.sync.ok{color:#2E7D32}.sync.bad{color:var(--err)}
+.retry{margin-top:8px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:8px;padding:8px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.done h3{display:flex;align-items:center;gap:14px;margin:30px 0 18px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.done h3::before,.done h3::after{content:'';flex:1;height:1px;background:var(--line)}
+.flow{list-style:none;margin:0;padding:0;text-align:left}
+.flow li{position:relative;display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;animation:rise .55s ease both}
+.flow li:nth-child(1){animation-delay:.55s}.flow li:nth-child(2){animation-delay:.75s}.flow li:nth-child(3){animation-delay:.95s}
+.flow li:not(:last-child)::after{content:'';position:absolute;left:23px;top:44px;bottom:-14px;width:2px;background:linear-gradient(var(--a),var(--b))}
+.s1{--a:#1A6B7C;--b:#F5A800}.s2{--a:#F5A800;--b:#2E9E6B}.s3{--a:#2E9E6B;--b:#1A6B7C}
+.ico{flex:none;position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 6px 16px rgba(27,39,51,.16)}
+.ico svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.s1 .ico{background:linear-gradient(135deg,#1A6B7C,#2A9AAE)}
+.s2 .ico{background:linear-gradient(135deg,#FFD43B,#F5A800)}.s2 .ico svg{stroke:#14535F}
+.s3 .ico{background:linear-gradient(135deg,#2E9E6B,#5BC48F)}
+.flow .body{flex:1;background:#fff;border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:12px 16px 13px;box-shadow:0 4px 14px rgba(27,39,51,.06)}
+.flow .body small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.flow .body b{display:block;font-size:15.5px;margin:1px 0 3px}
+.flow .body span{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}
+.closing{margin-top:28px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px}
+.orn i{width:56px;height:1px;background:linear-gradient(90deg,transparent,#E3C25A)}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:7px;height:7px;background:var(--yellow);transform:rotate(45deg)}
+.quote{font-style:italic;font-weight:400;font-size:14px;line-height:1.6;letter-spacing:-.01em;color:var(--mute);margin:14px auto 8px;max-width:400px}
+.quote strong{font-style:italic;font-weight:600;color:var(--teal)}
+.regards{font-style:italic;font-size:13px;letter-spacing:-.01em;color:var(--mute);margin:0 0 2px}
+.sign{font-style:italic;font-weight:600;margin:0;font-size:10.5px;letter-spacing:.05em;color:var(--teal-d)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:48}}
+@keyframes ring{0%{transform:scale(.8);opacity:.75}100%{transform:scale(1.9);opacity:0}}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.5)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.shine{animation:none}.done>*,.flow li,.ring,.tick-c,.tick-p{animation:none}}
+
+/* Nút hỗ trợ */
+.sup{position:fixed;right:0;bottom:16px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-right:16px;touch-action:none}
+.sup-btn{touch-action:none;cursor:grab}
+.sup-btn.drag{cursor:grabbing;animation:none}
+.sup a:focus-visible,.sup button:focus-visible{outline:none}
+.sup-btn{position:relative;width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#4F9BFF,#2563EB);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 5px rgba(79,155,255,.18),0 6px 16px rgba(37,99,235,.35);animation:breathe 2.4s ease-in-out infinite}
+.sup-btn::before,.sup-btn::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(79,155,255,.7);animation:wave 2.4s ease-out infinite;pointer-events:none}
+.sup-btn::after{animation-delay:1.2s}
+.sup-btn svg{position:relative;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sup-pop{position:relative;width:auto;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(27,39,51,.18);padding:24px 6px 12px;display:flex;justify-content:center;animation:rise .25s ease both}
+.sup-x{position:absolute;top:6px;right:6px;width:22px;height:22px;border:0;border-radius:50%;background:#EEF1F4;color:var(--mute);font:500 16px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.sup-x:hover{background:#E1E6EB}
+.sup-it{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);padding:2px 9px}
+.sup-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 10px rgba(27,39,51,.16);transition:transform .15s}
+.sup-it:hover .sup-ic{transform:translateY(-2px)}
+.sup-ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sup-it b{margin-top:6px;font-size:11.5px;line-height:1.3;font-weight:700;white-space:nowrap}
+.sup-it small{margin-top:1px;font-size:10.5px;color:var(--mute)}
+.sup-ph{background:linear-gradient(135deg,#43D98B,#1FA85E)}
+.sup-ml{background:linear-gradient(135deg,#FFB65C,#F58220)}
+.sup-fb{background:linear-gradient(135deg,#4F9BFF,#1877F2)}
+@keyframes wave{0%{transform:scale(1);opacity:.8}100%{transform:scale(2);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(max-width:380px){.sup-it{padding:2px 5px}.sup-it b{white-space:normal;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.sup-btn,.sup-btn::before,.sup-btn::after,.sup-pop{animation:none}}
+/* Gợi ý đuôi email */
+.mailhint{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mailhint button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px;font:500 13px Inter,sans-serif;cursor:pointer}
+.mailhint button:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-l)}
+footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:20px}
+
+@media(max-width:480px){.card{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="welcome" id="welcome">
+  <div class="wcard">
+    <img id="wBanner" alt="VietArt F&amp;B">
+    <div class="wbody">
+      <h1 id="wTitle"></h1>
+      <h2 id="wSub"></h2>
+      <p id="wIntro"></p>
+      <ul class="whl" id="wHl"></ul>
+      <button type="button" class="wbtn" id="wStart"><span id="wStartTxt"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="wcontact" id="wContact"></p>
+    </div>
+  </div>
+</section>
+<div class="page" id="app" hidden>
+
+<div class="head"><img class="banner" id="hBanner" alt="Ứng tuyển cùng VietArt F&amp;B"></div>
+
+<form id="f" class="card" novalidate autocomplete="on">
+<div id="formArea">
+
+  <div class="fld"><label for="name">Họ và tên <b>*</b></label>
+    <div class="in"><input type="text" id="name" name="name" autocomplete="name" placeholder="Nhập họ và tên">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+    <span class="err"></span></div>
+
+  <div class="fld"><label for="email">Email <b>*</b></label>
+    <div class="in"><input type="text" id="email" name="vaf_mail_7f3" autocomplete="off" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Nhập email"><div class="mailhint" id="mailHint" hidden></div>
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+    <span class="err"></span></div>
+
+  <div class="fld"><label for="phone">Số điện thoại <b>*</b></label>
+    <div class="in"><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Nhập số điện thoại">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+    <span class="err"></span></div>
+
+  <div class="fld" id="posFld"><label id="posLbl">Vị trí ứng tuyển <b>*</b></label>
+    <div class="combo" id="combo">
+      <div class="in"><button type="button" class="combo-btn" id="posBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="posLbl"><span id="posTxt" class="ph">Chọn vị trí ứng tuyển</span></button>
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+      <div class="combo-pop" id="posPop" hidden>
+        <div class="in"><input type="text" id="posQ" placeholder="Tìm vị trí…" autocomplete="off" aria-label="Tìm vị trí">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <div class="combo-list" id="posList" role="listbox"></div>
+      </div>
+    </div>
+    <span class="err"></span></div>
+
+  <div class="fld"><label for="intro">Giới thiệu bản thân <span class="opt"></span></label>
+    <div class="in ta"><textarea id="intro" maxlength="1000" placeholder="Chia sẻ ngắn gọn về bản thân, kinh nghiệm, kỹ năng nổi bật và lý do bạn phù hợp với vị trí ứng tuyển…"></textarea>
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></div>
+    <div class="hint" id="cnt">0/1000</div></div>
+
+  <div class="fld"><label>Tải lên CV <span class="opt" id="cvOpt"></span></label>
+    <div class="drop" id="drop">
+      <svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18H16"/><path d="M12 12v8m0-8-3 3m3-3 3 3"/></svg>
+      <strong>Kéo và thả CV vào đây</strong>
+      <span class="or">hoặc</span><button type="button" class="pill">Chọn tệp từ máy tính</button>
+      <small>Định dạng: PDF, DOC, DOCX · Dung lượng tối đa: 10 MB</small>
+    </div>
+    <input type="file" id="cv" accept=".pdf,.doc,.docx" hidden>
+    <div class="fok" id="fileInfo" hidden>
+      <span class="fty pdf" id="fileTy">PDF</span>
+      <div class="fin"><b id="fileName"></b><small id="fileSize"></small>
+        <em><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Đã đính kèm CV, sẽ được gửi khi bạn bấm Nộp hồ sơ</em></div>
+      <div class="fac"><button type="button" id="fileChg">Đổi file</button><button type="button" id="fileDel">Xóa</button></div>
+    </div>
+    <span class="err" id="fileErr"></span></div>
+
+  <div class="fld"><label for="extra">Link bổ sung / thông tin khác <span class="opt">(nếu có)</span></label>
+    <div class="in ta"><textarea id="extra" style="min-height:80px" placeholder="Link Facebook nghề nghiệp, LinkedIn, Drive, hoặc điều bạn muốn nói thêm…"></textarea>
+      <svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 10 18.7l1-1"/></svg></div></div>
+
+  <div class="fld"><label id="chLbl">Bạn biết đến thông tin tuyển dụng qua kênh nào? <b>*</b></label>
+    <div class="combo">
+      <div class="in"><button type="button" class="combo-btn" id="chBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="chLbl"><span id="chTxt" class="ph">Chọn kênh</span></button>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></div>
+      <div class="combo-pop" id="chPop" hidden><div class="combo-list" id="chList" role="listbox"></div></div>
+    </div>
+    <input type="hidden" id="channel">
+    <span class="err"></span></div>
+
+  <div class="fld"><label class="chk" for="consent"><input type="checkbox" id="consent"><span>Tôi đồng ý để VietArt F&amp;B thu thập và xử lý thông tin cá nhân trong hồ sơ này cho mục đích tuyển dụng, theo Nghị định 13/2023/NĐ-CP. <b>*</b></span></label>
+    <span class="err"></span></div>
+
+  <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <button type="submit" class="btn" id="send"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M21 3 10 13"/></svg><span id="sendTxt">Nộp hồ sơ</span></button>
+  <div class="err" id="sendErr"></div>
+</div>
+
+<div class="done" id="done" hidden>
+  <div class="seal" aria-hidden="true">
+    <i class="ring"></i><i class="ring r2"></i><div class="burst" id="burst"></div>
+    <svg class="tick" viewBox="0 0 52 52"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#F5A800"/></linearGradient></defs><circle class="tick-c" cx="26" cy="26" r="24" fill="url(#tg)"/><path class="tick-p" d="M15 27l8 8 14-16"/></svg>
+  </div>
+  <h2 class="shine" id="dTitle">Ứng tuyển thành công!</h2>
+  <p class="lead" id="dLead"></p>
+  <div class="sync" id="syncState" role="status"></div>
+  <button type="button" class="retry" id="retry" hidden>Gửi lại</button>
+  <h3 id="dFlowT"></h3>
+  <ol class="flow" id="dFlow"></ol>
+  <div class="closing">
+    <div class="orn"><i></i><b></b><i></i></div>
+    <p class="quote" id="dQuote"></p>
+    <p class="regards" id="dReg"></p>
+    <p class="sign" id="dSign"></p>
+  </div>
+</div>
+
+<footer>© VietArt F&amp;B – Thông tin của bạn chỉ được dùng cho mục đích tuyển dụng.</footer>
+</div>
+<div class="sup" id="sup">
+  <div class="sup-pop" id="supPop" hidden>
+    <button type="button" class="sup-x" id="supClose" aria-label="Đóng">×</button>
+    <a class="sup-it" id="sPhone" href="#">
+      <span class="sup-ic sup-ph"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+      <b id="sPhoneTxt"></b><small>Gọi điện</small></a>
+    <a class="sup-it" id="sMail" href="#">
+      <span class="sup-ic sup-ml"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+      <b id="sMailTxt"></b><small>Gửi email</small></a>
+    <a class="sup-it" id="sFb" href="#" target="_blank" rel="noopener">
+      <span class="sup-ic sup-fb"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+      <b id="sFbTxt"></b><small>Facebook</small></a>
+  </div>
+  <button type="button" class="sup-btn" id="supBtn" aria-label="Hỗ trợ ứng viên" aria-expanded="false" aria-controls="supPop">
+    <svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg>
+  </button>
+</div>
+<script>
+/* ====== CẤU HÌNH – CHỈ CẦN SỬA PHẦN NÀY ====== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyUJTJCvbNBxMSoHhHAMPrtui7E_ddMqiKSGJXzirppumn6_yIEzC4DwAaZjSPnu4uhCQ/exec';   // link Web app sau khi Triển khai Apps Script
+const CV_REQUIRED = true;
+const MAX_MB = 10;
+const SUPABASE_URL = 'https://amogrhfejbpsrzdrntcv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_qEPqEAzTSmcF5yPaCJwVpg_VrJ9aBYf';
+const POSITIONS = [];
+const CHANNELS = [];
+const DEFAULT_CONTENT = {
+  welcomeBg: '',
+  banner: 'banner.png',
+  formBanner: 'banner.png',
+  sheetId: '',
+  folderId: '',
+  title: 'VIETART F&B',
+  subtitle: 'Thông tin ứng tuyển',
+  intro: 'Cùng VietArt F&B xây dựng những trải nghiệm ẩm thực đáng nhớ.',
+  highlights: ['Môi trường làm việc tử tế', 'Đào tạo bài bản', 'Cơ hội phát triển'],
+  startText: 'Bắt đầu ngay',
+  resumeText: 'Tiếp tục điền hồ sơ',
+  closedText: 'Hiện chưa nhận hồ sơ',
+  recruiting: true,
+  contact: { phone: '094 101 64 64', email: 'hr@vietartfb.vn', facebookName: 'HR VietArt F&B', facebookUrl: 'https://www.facebook.com/profile.php?id=61588629058853' },
+  positions: [
+    { name: 'Nhân viên Marketing', open: true },
+    { name: 'Nhân viên Nhân sự', open: true },
+    { name: 'Nhân viên Kế toán', open: true }
+  ],
+  channels: ['Facebook', 'Nền tảng tìm việc (CareerLink, TopCV,...)', 'Người quen giới thiệu'],
+  success: {
+    title: 'Ứng tuyển thành công!',
+    lead: 'Cảm ơn bạn đã quan tâm và lựa chọn VietArt F&B là nơi phát triển sự nghiệp!',
+    flowTitle: 'Quy trình tiếp theo',
+    steps: [
+      { title: 'Xác nhận hồ sơ', desc: 'Hồ sơ của bạn đã được ghi nhận vào hệ thống tuyển dụng của VietArt F&B.', icon: 'mail' },
+      { title: 'Xét duyệt hồ sơ', desc: 'Bộ phận Tuyển dụng sẽ tiếp nhận và xem xét thông tin ứng tuyển của bạn.', icon: 'doc' },
+      { title: 'Liên hệ phỏng vấn', desc: 'Nếu hồ sơ phù hợp với tiêu chí tuyển dụng, chúng tôi sẽ chủ động liên hệ qua số điện thoại hoặc email bạn đã cung cấp để trao đổi về các bước tiếp theo.', icon: 'phone' }
+    ],
+    closing: 'VietArt F&B rất mong có cơ hội đồng hành cùng bạn trên hành trình phát triển sự nghiệp!',
+    regards: 'Trân trọng,',
+    sign: 'BỘ PHẬN TUYỂN DỤNG – VIETART F&B'
+  }
+};
+/* ============================================= */
+
+const $ = s => document.querySelector(s);
+history.scrollRestoration = 'manual';
+window.addEventListener('load', () => scrollTo({top:0, behavior:'instant'}));
+let pos = '', file = null, SHEET_ID = '', FOLDER_ID = '';
+
+/* Màn hình hoàn tất: dựng từ nội dung admin */
+const ICONS = {
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="11" cy="14" r="2.5"/><path d="m13 16 2 2"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a7 7 0 0 1 4 6"/>'
+};
+const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderDone(c){
+  const s = c.success;
+  $('#dTitle').textContent = s.title; $('#dLead').textContent = s.lead;
+  $('#dFlowT').textContent = s.flowTitle; $('#dFlowT').hidden = $('#dFlow').hidden = !s.steps.length;
+  $('#dFlow').innerHTML = s.steps.map((p, i) =>
+    `<li class="s${i % 3 + 1}" style="animation-delay:${(.55 + i * .2).toFixed(2)}s"><div class="ico"><svg viewBox="0 0 24 24">${ICONS[p.icon] || ICONS.mail}</svg></div><div class="body"><small>Bước ${i + 1}</small><b>${escH(p.title)}</b><span>${escH(p.desc)}</span></div></li>`).join('');
+  $('#dQuote').innerHTML = escH(s.closing).replace(/VietArt F&amp;B/g, '<strong>VietArt F&amp;B</strong>');
+  $('#dReg').textContent = s.regards; $('#dSign').textContent = s.sign;
+}
+
+/* Quy tắc kiểm tra */
+const RULES = {
+  name:    v => v.trim().length >= 2 ? '' : 'Vui lòng nhập họ và tên.',
+  email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Email chưa đúng định dạng (ví dụ: ten@email.com).',
+  phone:   v => /^(0|\+84)\d{9,10}$/.test(v.replace(/[\s.\-]/g,'')) ? '' : 'Số điện thoại chưa đúng (ví dụ: 0912345678).',
+  channel: v => v ? '' : 'Vui lòng chọn một kênh.'
+};
+function setErr(id, m){
+  const f = $('#'+id).closest('.fld'); f.classList.toggle('bad', !!m);
+  f.querySelector('.err').textContent = m || ''; return !m;
+}
+
+/* Danh sách thả xuống dùng chung (vị trí, kênh) */
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+function combo(o){
+  const btn = $('#'+o.id+'Btn'), pop = $('#'+o.id+'Pop'), list = $('#'+o.id+'List'), txt = $('#'+o.id+'Txt'), q = $('#'+o.id+'Q');
+  function render(){
+    const cur = o.get(), k = q ? norm(q.value.trim()) : '';
+    txt.textContent = cur || o.ph; txt.className = cur ? '' : 'ph';
+    list.innerHTML = o.items.map((p,i) => ({p,i})).filter(x => !k || norm(x.p).includes(k))
+      .map(x => `<button type="button" role="option" aria-selected="${x.p===cur}" class="pi${x.p===cur?' sel':''}" data-i="${x.i}"><strong>${x.p}</strong></button>`).join('')
+      || '<div class="empty">Không tìm thấy lựa chọn phù hợp.</div>';
+  }
+  function toggle(open){
+    pop.hidden = !open; btn.setAttribute('aria-expanded', open);
+    if(open){ if(q){ q.value = ''; setTimeout(() => q.focus(), 0); } render(); }
+  }
+  btn.onclick = () => toggle(pop.hidden);
+  list.onclick = e => {
+    const b = e.target.closest('.pi'); if(!b) return;
+    o.set(o.items[b.dataset.i]); toggle(false); render(); save(); btn.focus();
+  };
+  if(q){
+    q.oninput = render;
+    q.onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); const f = list.querySelector('.pi'); if(f) f.click(); } };
+  }
+  document.addEventListener('click', e => { if(!pop.hidden && !e.target.closest('.combo')) toggle(false); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && !pop.hidden){ toggle(false); btn.focus(); } });
+  return render;
+}
+const renderPos = combo({ id:'pos', items:POSITIONS, ph:'Chọn vị trí ứng tuyển', get:() => pos, set:v => { pos = v; setErr('posFld',''); } });
+const renderCh  = combo({ id:'ch',  items:CHANNELS,  ph:'Chọn kênh', get:() => $('#channel').value, set:v => { $('#channel').value = v; setErr('channel',''); } });
+
+/* Tải lên CV */
+function fileErr(m){ $('#fileErr').textContent = m; return false; }
+function setFile(f){
+  if(!f) return;
+  if(!/\.(pdf|docx?)$/i.test(f.name)) return fileErr('Chỉ nhận file PDF, DOC hoặc DOCX.');
+  if(f.size > MAX_MB*1048576) return fileErr(`File nặng ${(f.size/1048576).toFixed(1)}MB, vượt giới hạn ${MAX_MB}MB.`);
+  file = f; fileErr('');
+  const ext = (f.name.match(/\.(pdf|docx?)$/i) || ['', ''])[1].toUpperCase().slice(0, 3);
+  $('#fileName').textContent = f.name;
+  $('#fileSize').textContent = (f.size/1048576).toFixed(2) + ' MB';
+  $('#fileTy').textContent = ext; $('#fileTy').className = 'fty ' + (ext === 'PDF' ? 'pdf' : 'doc');
+  $('#fileInfo').hidden = false; $('#drop').hidden = true;
+}
+$('#drop').onclick = () => $('#cv').click();
+$('#cv').onchange = e => { setFile(e.target.files[0]); e.target.value = ''; };
+$('#fileDel').onclick = () => { file = null; $('#fileInfo').hidden = true; $('#drop').hidden = false; };
+$('#fileChg').onclick = () => $('#cv').click();
+['dragover','dragenter'].forEach(t => $('#drop').addEventListener(t, e => { e.preventDefault(); $('#drop').classList.add('over'); }));
+['dragleave','drop'].forEach(t => $('#drop').addEventListener(t, e => { e.preventDefault(); $('#drop').classList.remove('over'); }));
+$('#drop').addEventListener('drop', e => setFile(e.dataTransfer.files[0]));
+if(CV_REQUIRED) $('#cvOpt').innerHTML = '<b style="color:var(--err)">*</b>';
+
+/* Kiểm tra khi nhập */
+$('#f').addEventListener('focusout', e => { const id = e.target.id; if(RULES[id]) setErr(id, RULES[id](e.target.value)); });
+['input','change'].forEach(t => $('#f').addEventListener(t, e => {
+  const id = e.target.id;
+  if(RULES[id] && e.target.closest('.fld').classList.contains('bad')) setErr(id, RULES[id](e.target.value));
+  if(id==='consent' && e.target.checked) setErr('consent','');
+  if(id==='intro') $('#cnt').textContent = e.target.value.length + '/1000';
+  save();
+}));
+
+/* Gợi ý đuôi email (trang tự gợi ý, không dùng lịch sử của trình duyệt) */
+const MAIL_DOMAINS = ['gmail.com','outlook.com','yahoo.com','icloud.com','hotmail.com'];
+function mailHint(){
+  const box = $('#mailHint'), m = $('#email').value.trim().match(/^([\w.+\-]+)@([a-z]*)$/i);
+  const list = m ? MAIL_DOMAINS.filter(d => d.startsWith(m[2].toLowerCase()) && d !== m[2].toLowerCase()) : [];
+  box.hidden = !list.length;
+  box.innerHTML = list.map(d => `<button type="button" data-v="${m[1]}@${d}">${m[1]}@<b>${d}</b></button>`).join('');
+}
+$('#email').addEventListener('input', mailHint);
+$('#mailHint').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  $('#email').value = b.dataset.v; mailHint(); setErr('email', RULES.email(b.dataset.v)); save(); $('#phone').focus();
+};
+
+/* Đồng bộ bộ đếm ký tự khi trình duyệt tự khôi phục nội dung */
+const syncCnt = () => { $('#cnt').textContent = $('#intro').value.length + '/1000'; };
+window.addEventListener('pageshow', syncCnt); window.addEventListener('load', syncCnt);
+
+/* Hiệu ứng pháo giấy quanh dấu tích */
+function burst(){
+  const box = $('#burst'); if(!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#FFC400','#1A6B7C','#2A9AAE','#F2B705','#7FCBD6'];
+  box.innerHTML = '';
+  for(let i = 0; i < 26; i++){
+    const a = Math.PI*2*i/26 + Math.random()*.4, d = 70 + Math.random()*70, el = document.createElement('b');
+    el.style.cssText = `--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--r:${Math.random()*540-270}deg;--c:${colors[i%colors.length]};animation-delay:${(.4+Math.random()*.15).toFixed(2)}s`;
+    box.appendChild(el);
+  }
+}
+
+/* Lưu nháp (trừ file CV) */
+const KEYS = ['name','email','phone','intro','extra','channel'];
+function save(){ try{ const d = {pos}; KEYS.forEach(k => d[k] = $('#'+k).value); localStorage.setItem('vaf_draft', JSON.stringify(d)); }catch(e){} }
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem('vaf_draft') || 'null'); if(!d) return;
+    pos = d.pos || ''; KEYS.forEach(k => { if(d[k]) $('#'+k).value = d[k]; });
+    $('#cnt').textContent = $('#intro').value.length + '/1000';
+  }catch(e){}
+}
+
+/* Gửi hồ sơ */
+const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+
+/* Gửi hồ sơ: hiện lời cảm ơn NGAY, dữ liệu được gửi ngầm phía sau */
+const SAFE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newId(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  const r = Array.from(crypto.getRandomValues(new Uint8Array(5)), x => SAFE[x % SAFE.length]).join('');
+  return 'VA-' + String(d.getFullYear()).slice(2) + p(d.getMonth()+1) + p(d.getDate()) + '-' + r;
+}
+let job = null, outbox = null;
+async function startSend(){
+  const st = $('#syncState'), rt = $('#retry');
+  rt.hidden = true; st.className = 'sync'; st.textContent = 'Đang lưu hồ sơ vào hệ thống…';
+  window.onbeforeunload = e => { e.preventDefault(); e.returnValue = ''; };
+  let msg = 'Mạng đang không ổn định';
+  try{
+    if(!outbox){
+      if(job.f) job.snap.file = { name:job.f.name, type:job.f.type, data:await b64(job.f) };
+      outbox = JSON.stringify(job.snap);
+    }
+    for(let i = 0; i < 3; i++){
+      try{
+        const r = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:outbox });
+        const j = await r.json();
+        if(j.ok){
+          window.onbeforeunload = null; outbox = null;
+          try{ localStorage.removeItem('vaf_draft'); }catch(x){}
+          st.className = 'sync ok'; st.textContent = '✓ Hồ sơ đã được lưu vào hệ thống.'; return;
+        }
+        msg = j.error || 'Lỗi không xác định'; break;
+      }catch(x){ await new Promise(ok => setTimeout(ok, 1500*(i+1))); }
+    }
+  }catch(x){ msg = 'Không đọc được file CV'; }
+  st.className = 'sync bad';
+  st.textContent = 'Chưa lưu được hồ sơ (' + msg + '). Vui lòng giữ nguyên trang này và bấm Gửi lại.';
+  rt.hidden = false;
+}
+$('#retry').onclick = startSend;
+
+$('#f').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = $('#sendErr'); msg.textContent = '';
+  const checks = [
+    setErr('name',    RULES.name($('#name').value)),
+    setErr('email',   RULES.email($('#email').value)),
+    setErr('phone',   RULES.phone($('#phone').value)),
+    setErr('posFld',  pos ? '' : 'Vui lòng chọn một vị trí.'),
+    setErr('channel', RULES.channel($('#channel').value)),
+    setErr('consent', $('#consent').checked ? '' : 'Bạn cần đồng ý để gửi hồ sơ.'),
+    (!CV_REQUIRED || file) ? true : fileErr('Vui lòng đính kèm CV.')
+  ];
+  if(!checks.every(Boolean)){
+    const first = document.querySelector('.fld.bad') || $('#fileErr');
+    first.scrollIntoView({behavior:'smooth', block:'center'}); return;
+  }
+  const snap = { id:newId(), position:pos, name:$('#name').value.trim(), email:$('#email').value.trim(), phone:$('#phone').value.trim(),
+    intro:$('#intro').value.trim(), extra:$('#extra').value.trim(), channel:$('#channel').value, website:$('#website').value, sheetId:SHEET_ID, folderId:FOLDER_ID, file:null };
+  job = { snap, f:file };
+  burst();
+  $('#formArea').hidden = true; $('#done').hidden = false;
+  $('#done').scrollIntoView({behavior:'smooth', block:'start'});
+  startSend();
+});
+
+/* Nội dung hiển thị: dùng bản lưu trong trình duyệt, rồi cập nhật từ Supabase */
+const CACHE_KEY = 'vaf_content';
+const app = $('#app'), welcome = $('#welcome');
+const isUrl = u => /^https?:\/\//i.test(u || '');
+const cacheGet = () => { try{ return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); }catch(e){ return null; } };
+const cacheSet = s => { try{ localStorage.setItem(CACHE_KEY, s); }catch(e){} };
+
+function normalize(d){
+  const D = DEFAULT_CONTENT, c = { ...D, ...d, contact: { ...D.contact, ...(d.contact || {}) } };
+  c.formBanner = d.formBanner || d.banner || D.formBanner;
+  c.sheetId = String(d.sheetId || '').trim();
+  c.folderId = String(d.folderId || '').trim();
+  const S = { ...D.success, ...(d.success || {}) };
+  S.steps = (Array.isArray(S.steps) ? S.steps : D.success.steps).filter(x => x && x.title)
+    .map(x => ({ title:String(x.title), desc:String(x.desc || ''), icon:String(x.icon || 'mail') }));
+  c.success = S;
+  c.highlights = Array.isArray(c.highlights) ? c.highlights.map(String) : D.highlights;
+  c.positions = (Array.isArray(c.positions) ? c.positions : D.positions).filter(p => p && p.name);
+  c.channels = (Array.isArray(c.channels) && c.channels.length ? c.channels : D.channels).map(String);
+  return c;
+}
+
+function hasDraft(){
+  try{ const d = JSON.parse(localStorage.getItem('vaf_draft') || 'null'); return !!d && !!(d.pos || KEYS.some(k => d[k])); }
+  catch(e){ return false; }
+}
+
+const SRC = { facebook:'facebook', topcv:'nền tảng', careerlink:'nền tảng', referral:'giới thiệu' };
+function preselectChannel(){
+  const k = SRC[(new URLSearchParams(location.search).get('src') || '').toLowerCase()];
+  const hit = k && CHANNELS.find(n => n.toLowerCase().includes(k));
+  if(hit) $('#channel').value = hit;
+}
+
+function applyContent(c){
+  POSITIONS.splice(0, POSITIONS.length, ...c.positions.filter(p => p.open !== false).map(p => String(p.name)));
+  CHANNELS.splice(0, CHANNELS.length, ...c.channels);
+  SHEET_ID = c.sheetId || '';
+  FOLDER_ID = c.folderId || '';
+  if(!POSITIONS.includes(pos)) pos = '';
+  if(!CHANNELS.includes($('#channel').value)) $('#channel').value = '';
+  if(!$('#channel').value) preselectChannel();
+  renderPos(); renderCh();
+  $('#posQ').closest('.in').hidden = POSITIONS.length <= 6;
+
+  $('#wBanner').src = c.banner; $('#hBanner').src = c.banner;  $('#wBanner').src = c.banner; $('#hBanner').src = c.formBanner;
+  renderDone(c);  $('#wTitle').textContent = c.title; $('#wSub').textContent = c.subtitle; $('#wIntro').textContent = c.intro;
+  $('#wHl').replaceChildren(...c.highlights.map(t => Object.assign(document.createElement('li'), { textContent:t })));
+  welcome.style.backgroundImage = c.welcomeBg ? `url(${JSON.stringify(c.welcomeBg)})` : '';
+  welcome.classList.toggle('has-bg', !!c.welcomeBg);
+
+  const ct = c.contact, closed = c.recruiting === false || !POSITIONS.length;
+  $('#wContact').textContent = `Hotline ${ct.phone} · ${ct.email}`;
+  $('#sPhoneTxt').textContent = ct.phone; $('#sPhone').href = 'tel:' + String(ct.phone).replace(/[^\d+]/g, '');
+  $('#sMailTxt').textContent = ct.email;  $('#sMail').href = 'mailto:' + ct.email;
+  $('#sFbTxt').textContent = ct.facebookName; $('#sFb').href = isUrl(ct.facebookUrl) ? ct.facebookUrl : '#';
+  $('#wStart').disabled = closed;
+  $('#wStartTxt').textContent = closed ? c.closedText : hasDraft() ? c.resumeText : c.startText;
+}
+
+async function refreshContent(){
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 4000);
+  try{
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/site_content?id=eq.published&select=data`, { headers:{ apikey:SUPABASE_KEY }, signal:ctl.signal });
+    if(!r.ok) return;
+    const row = (await r.json())[0];
+    if(!row || !row.data || typeof row.data !== 'object') return;
+    const s = JSON.stringify(row.data);
+    if(s === JSON.stringify(cacheGet())) return;
+    applyContent(normalize(row.data)); cacheSet(s);
+  }catch(e){}
+  finally{ clearTimeout(timer); }
+}
+
+$('#wStart').onclick = () => {
+  welcome.classList.add('leave');
+  setTimeout(() => { welcome.hidden = true; app.hidden = false; app.classList.add('enter'); scrollTo({top:0, behavior:'instant'}); }, 350);
+};
+
+load();
+const cached = cacheGet();
+applyContent(normalize(cached || {}));
+const first = refreshContent();
+if(!cached){
+  welcome.classList.add('wait');
+  Promise.race([first, new Promise(ok => setTimeout(ok, 1500))]).then(() => welcome.classList.remove('wait'));
+}
+
+/* Nút hỗ trợ */
+const supBtn = $('#supBtn'), supPop = $('#supPop');
+function toggleSup(open){ supPop.hidden = !open; supBtn.setAttribute('aria-expanded', open); }
+supBtn.onclick = () => toggleSup(supPop.hidden);
+$('#supClose').onclick = () => { toggleSup(false); supBtn.focus(); };
+document.addEventListener('click', e => { if(!supPop.hidden && !e.target.closest('#sup')) toggleSup(false); });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !supPop.hidden){ toggleSup(false); supBtn.focus(); } });
+
+/* Kéo nút hỗ trợ: chỉ di chuyển dọc, luôn dính lề phải */
+(function(){
+  const box = $('#sup'), KEY_Y = 'vaf_sup_y';
+  let startY = 0, startBottom = 0, moved = false, dragging = false;
+  const clamp = b => Math.max(8, Math.min(innerHeight - box.offsetHeight - 8, b));
+  const setBottom = b => { box.style.bottom = clamp(b) + 'px'; };
+  try{ const s = parseFloat(localStorage.getItem(KEY_Y)); if(!isNaN(s)) setBottom(s); }catch(e){}
+  addEventListener('resize', () => setBottom(parseFloat(box.style.bottom) || 16));
+
+  supBtn.addEventListener('pointerdown', e => {
+    dragging = true; moved = false; startY = e.clientY;
+    startBottom = parseFloat(getComputedStyle(box).bottom) || 16;
+    supBtn.setPointerCapture(e.pointerId);
+  });
+  supBtn.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    const dy = e.clientY - startY;
+    if(!moved && Math.abs(dy) < 5) return;
+    moved = true; supBtn.classList.add('drag');
+    setBottom(startBottom - dy);
+  });
+  const end = () => {
+    if(!dragging) return;
+    dragging = false; supBtn.classList.remove('drag');
+    if(moved){ try{ localStorage.setItem(KEY_Y, parseFloat(box.style.bottom)); }catch(e){} }
+  };
+  supBtn.addEventListener('pointerup', end);
+  supBtn.addEventListener('pointercancel', end);
+  /* Nếu vừa kéo thì không mở menu */
+  supBtn.addEventListener('click', e => { if(moved){ e.stopImmediatePropagation(); moved = false; } }, true);
+})();
+</script>
+</body>
+</html>
